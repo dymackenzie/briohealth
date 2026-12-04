@@ -4,6 +4,7 @@ import { CategoryFilter } from '@/components/blog/CategoryFilter'
 import { Pagination } from '@/components/blog/Pagination'
 import { PostLead, PostList } from '@/components/blog/PostList'
 import { Button } from '@/components/ui/Button'
+import { RiseWords } from '@/components/ui/Words'
 import { buildMetadata, paged } from '@/lib/seo'
 import { getCategories, getCategory, getPosts, parsePage } from '@/lib/wp/queries'
 import { decodeTitle, plainExcerpt } from '@/lib/wp/renderContent'
@@ -56,7 +57,7 @@ export default async function CategoryPage(props: {
     <main id="main" className="pb-[var(--section-y)]">
       <div className="container-x grid-12 gap-y-6 pt-10 pb-8 lg:pt-14">
         <div className="col-span-12 lg:col-span-5">
-          <h1 className="text-display">{decodeTitle(category.name)}</h1>
+          <RiseWords as="h1" className="text-display" text={decodeTitle(category.name)} now />
           {intro && <p className="mt-3 text-ink-soft">{intro}</p>}
         </div>
         <div className="col-span-12 self-end lg:col-span-7">
@@ -75,7 +76,7 @@ export default async function CategoryPage(props: {
       ) : (
         <>
           <PostLead posts={lead} />
-          <PostList posts={posts.slice(lead.length)} />
+          <PostList posts={posts.slice(lead.length)} firstNow={page > 1} />
         </>
       )}
       <Pagination page={page} totalPages={totalPages} basePath={`/blog/category/${category.slug}`} />

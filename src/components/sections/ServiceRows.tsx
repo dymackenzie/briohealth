@@ -1,10 +1,12 @@
 'use client'
 
 import Link from 'next/link'
-import { useId, useState, type FocusEvent } from 'react'
+import { useEffect, useId, useRef, useState, type CSSProperties, type FocusEvent } from 'react'
 import { ArrowRight, Plus } from '@phosphor-icons/react'
 
+import { ArrowSwap } from '@/components/ui/ArrowSwap'
 import { Figure } from '@/components/ui/Figure'
+import { watchReveal } from '@/components/ui/Reveal'
 import { useMediaQuery } from '@/components/video/hooks'
 import { LoopPauseButton, LoopVideo, useLoopGates } from '@/components/video/LoopVideo'
 import type { Photo } from '@/lib/content/photos'
@@ -49,8 +51,12 @@ const INLINE_SIZES = '100vw'
  * Accordion; an open row's loop gets the pause button. Reduced motion
  * snaps both and shows stills only. Before hydration, and without
  * JavaScript, the rows are plain links: no panel, no buttons.
+ *
+ * The list is its own parts reveal: the rules draw in, the names rise and
+ * the arrows come last as it arrives, or on first paint with `now`, for a
+ * page it opens.
  */
-export function ServiceRows({ items, label }: { items: ServiceRowItem[]; label: string }) {
+export function ServiceRows({ items, label, now = false }: { items: ServiceRowItem[]; label: string; now?: boolean }) {
   const { hydrated, canHover, showVideo } = useLoopGates()
   const wide = useMediaQuery(SIDE_QUERY)
   const side = hydrated && canHover && wide
@@ -63,6 +69,14 @@ export function ServiceRows({ items, label }: { items: ServiceRowItem[]; label: 
   const [open, setOpen] = useState<string | null>(null)
   const [paused, setPaused] = useState<Record<string, boolean>>({})
   const baseId = useId()
+  const rootRef = useRef<HTMLDivElement>(null)
+  const [arrived, setArrived] = useState(false)
+
+  useEffect(() => {
+    const node = rootRef.current
+    if (now || !node) return
+    return watchReveal(node, () => setArrived(true))
+  }, [now])
 
   const light = (slug: string) => () => {
     if (!side) return
@@ -78,25 +92,38 @@ export function ServiceRows({ items, label }: { items: ServiceRowItem[]; label: 
 
   return (
     <div
+      ref={rootRef}
+      data-reveal={now ? undefined : 'parts'}
+      data-shown={arrived || undefined}
       onPointerLeave={side ? () => setActive(null) : undefined}
       onBlur={unlight}
-      className={side ? 'grid grid-cols-12 gap-6 lg:gap-8' : undefined}
+      className={`${side ? 'grid grid-cols-12 gap-6 lg:gap-8' : ''} ${now ? 'arrive-now' : ''}`.trim() || undefined}
     >
-      <ul aria-label={label} className={`border-t border-ink ${side ? 'col-span-7' : ''}`}>
-        {items.map((item) => {
+      <ul aria-label={label} className={`rule-t ${side ? 'col-span-7' : ''}`}>
+        {items.map((item, i) => {
           const isOpen = inline && open === item.slug
           const lit = side ? active === item.slug : isOpen
           const panelId = `${baseId}-${item.slug}`
 
           return (
-            <li key={item.slug} onPointerEnter={light(item.slug)} onFocus={light(item.slug)} className="border-b border-ink">
+            <li
+              key={item.slug}
+              onPointerEnter={light(item.slug)}
+              onFocus={light(item.slug)}
+              className="rule-b"
+              style={{ '--r': i + 1 } as CSSProperties}
+            >
               <div className="flex items-center gap-3">
                 <Link href={item.href} className="group flex min-w-0 flex-1 items-center gap-4 py-5 lg:py-6">
-                  <span className="text-h2">{item.title}</span>
-                  <ArrowRight
+                  <span className="text-h2">
+                    <span className="rise-w">
+                      <span>{item.title}</span>
+                    </span>
+                  </span>
+                  <ArrowSwap
+                    icon={ArrowRight}
                     size={28}
-                    aria-hidden
-                    className={`shrink-0 text-teal transition-transform duration-300 group-hover:translate-x-1.5 motion-reduce:transition-none ${lit ? 'translate-x-1.5' : ''}`}
+                    className={`arrive-arrow text-teal transition-transform duration-300 motion-reduce:transition-none ${lit ? 'translate-x-1.5' : ''}`}
                   />
                 </Link>
                 {inline && (

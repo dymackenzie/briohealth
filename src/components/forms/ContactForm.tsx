@@ -185,6 +185,7 @@ export function ContactForm({
         <textarea
           id="contact-message"
           name="message"
+          data-lenis-prevent
           required
           maxLength={MAX_LENGTH.message}
           rows={6}

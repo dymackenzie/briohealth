@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import { ArrowLeft, ArrowRight } from '@phosphor-icons/react/dist/ssr'
 
+import { ArrowSwap } from '@/components/ui/ArrowSwap'
+
 export function Pagination({ page, totalPages, basePath }: { page: number; totalPages: number; basePath: string }) {
   if (totalPages <= 1) return null
 
@@ -19,9 +21,9 @@ export function Pagination({ page, totalPages, basePath }: { page: number; total
           href={href(page - 1)}
           rel="prev"
           aria-label="Previous page"
-          className={`${cell} ${idle}`}
+          className={`group ${cell} ${idle}`}
         >
-          <ArrowLeft size={18} aria-hidden />
+          <ArrowSwap icon={ArrowLeft} size={18} back />
         </Link>
       )}
       {shown.map((n, i) => (
@@ -45,9 +47,9 @@ export function Pagination({ page, totalPages, basePath }: { page: number; total
           href={href(page + 1)}
           rel="next"
           aria-label="Next page"
-          className={`${cell} ${idle}`}
+          className={`group ${cell} ${idle}`}
         >
-          <ArrowRight size={18} aria-hidden />
+          <ArrowSwap icon={ArrowRight} size={18} />
         </Link>
       )}
     </nav>

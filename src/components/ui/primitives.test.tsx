@@ -6,6 +6,7 @@ import { Accordion } from './Accordion'
 import { Address } from './Address'
 import { Button } from './Button'
 import { Hours } from './Hours'
+import { Reveal } from './Reveal'
 import { StepList } from './StepList'
 
 const steps = [
@@ -166,6 +167,36 @@ describe('Button', () => {
     expect(internal).toMatch(/^<a [^>]*href="\/new-patient"/)
     expect(internal).not.toContain('target=')
     expect(renderToStaticMarkup(<Button href="https://yourbriohealth.janeapp.com">x</Button>)).toContain('target="_blank"')
+  })
+
+  it('sweeps an ink tint across the clay button on hover', () => {
+    const html = renderToStaticMarkup(<Button>x</Button>)
+    expect(html).toContain('before:bg-ink/12')
+    expect(html).toContain('hover:before:scale-x-100')
+    expect(html).not.toContain('hover:opacity-90')
+  })
+
+  it('sweeps the outline tint of its surface', () => {
+    expect(renderToStaticMarkup(<Button variant="outline">x</Button>)).toContain('before:bg-ink/5')
+    expect(renderToStaticMarkup(<Button variant="outline" on="dark">x</Button>)).toContain('before:bg-paper/15')
+  })
+
+  it('swaps the quiet link arrow, hidden from screen readers', () => {
+    const html = renderToStaticMarkup(
+      <Button variant="quiet" href="/new-patient">
+        x
+      </Button>,
+    )
+    expect(html.match(/<svg/g)).toHaveLength(2)
+    expect(html).toContain('<span aria-hidden="true" class="relative inline-block')
+    expect(html).toContain('group-hover:translate-x-[120%]')
+  })
+})
+
+describe('Reveal', () => {
+  it('marks a parts reveal, whose pieces animate instead of the block', () => {
+    expect(renderToStaticMarkup(<Reveal variant="parts">x</Reveal>)).toContain('data-reveal="parts"')
+    expect(renderToStaticMarkup(<Reveal>x</Reveal>)).toContain('data-reveal="up"')
   })
 })
 

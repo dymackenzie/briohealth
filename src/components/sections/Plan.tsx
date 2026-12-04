@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/Button'
 import { Field } from '@/components/ui/Field'
 import { Reveal } from '@/components/ui/Reveal'
 import { StepList } from '@/components/ui/StepList'
+import { RiseWords } from '@/components/ui/Words'
 import type { HomeContent } from '@/lib/content/home'
 import { BOOKING_PATH } from '@/lib/site'
 
@@ -21,11 +22,9 @@ export function Plan({ content, cta }: { content: HomeContent['plan']; cta: stri
     <Field as="section" aria-labelledby="plan-heading" className="section-y relative overflow-x-clip">
       <Bud size="medium" colour="paper" hideBelow={false} className="top-10 right-[4%] lg:right-[3%]" />
       <div className="container-x grid gap-8 lg:gap-10">
-        <Reveal>
-          <h2 id="plan-heading" className="max-w-[14ch] text-h2 lg:max-w-none">
-            {content.heading}
-          </h2>
-          <p className="mt-3 max-w-[30ch] text-lede lg:max-w-none">{content.sentence}</p>
+        <Reveal variant="parts">
+          <RiseWords as="h2" id="plan-heading" className="max-w-[14ch] text-h2 lg:max-w-none" text={content.heading} />
+          <p className="follow mt-3 max-w-[30ch] text-lede lg:max-w-none">{content.sentence}</p>
         </Reveal>
         <Reveal delay={80}>
           <div className="relative pl-8 lg:pt-8 lg:pl-0">

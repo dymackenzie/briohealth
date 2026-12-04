@@ -7,26 +7,24 @@
  */
 
 @media (prefers-reduced-motion: no-preference) {
-  .js [data-reveal] {
+  .js [data-reveal='up'] {
     opacity: 0;
+    transform: translateY(20px);
     transition:
       opacity 0.7s var(--ease-out-expo),
       transform 0.7s var(--ease-out-expo);
     transition-delay: var(--reveal-delay, 0ms);
   }
 
-  .js [data-reveal='up'] {
-    transform: translateY(20px);
-  }
-
-  .js [data-reveal][data-shown] {
+  .js [data-reveal='up'][data-shown] {
     opacity: 1;
     transform: none;
   }
 }
 
 /* Hero entrance, once: the teal floor wipes in from the left, then the serif
- * headline rises, and the tagline and button after it. */
+ * headline rises word by word (RiseWords, from 450ms), and the tagline and
+ * button after it. */
 
 @media (prefers-reduced-motion: no-preference) {
   .js .hero-field {
@@ -34,19 +32,11 @@
     animation: hero-wipe 0.8s var(--ease-out-expo) both;
   }
 
-  .js .hero-copy > * {
+  .js .hero-copy > :not(h1) {
     opacity: 0;
     animation: rise 0.7s var(--ease-out-expo) forwards;
-  }
-
-  .js .hero-copy > :nth-child(1) {
-    animation-delay: 0.45s;
-  }
-
-  .js .hero-copy > :nth-child(n + 2) {
     animation-delay: 0.55s;
   }
-
 
   @keyframes hero-wipe {
     from {
@@ -65,6 +55,100 @@
     to {
       opacity: 1;
       transform: none;
+    }
+  }
+}
+
+/* A: drawn arrivals. A parts reveal doesn't move itself; the pieces inside
+ * it do, once it's shown. `.arrive-now` starts them on first paint, for
+ * things at the top of a page that shouldn't wait for hydration. Screen
+ * only, so print shows the final state without help. */
+
+.rise-w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* room for descenders, overhangs and accents, given back so the line box doesn't grow */
+  padding: 0.12em 0.06em 0.14em;
+  margin: -0.12em -0.06em -0.14em;
+}
+
+.rise-w > span {
+  display: inline-block;
+}
+
+.arrive-now {
+  --rise-start: 150ms;
+}
+
+/* A row's pieces follow its rule. */
+.rule-b {
+  --follow-at: calc(500ms + min(var(--r, 1), 6) * 90ms);
+  --rise-start: var(--follow-at);
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* 100% alone leaves the tops of tall letters showing at line-height 0.98; the extra clears the whole glyph box */
+  .js [data-reveal='parts']:not([data-shown]) .rise-w > span {
+    transform: translateY(calc(100% + 0.25em));
+  }
+
+  .js [data-reveal='parts']:not([data-shown]) :is(.follow, .arrive-arrow) {
+    opacity: 0;
+  }
+
+  .js [data-reveal='parts']:not([data-shown]) .rule-t::before,
+  .js [data-reveal='parts']:not([data-shown]) .rule-b::after {
+    transform: scaleX(0);
+  }
+
+  .js :is([data-reveal='parts'][data-shown], .arrive-now) .rise-w > span {
+    animation: rise-word 0.9s var(--ease-out-expo) both;
+    animation-delay: calc(var(--rise-start, 0ms) + min(var(--i, 0), 10) * 45ms);
+  }
+
+  .js :is([data-reveal='parts'][data-shown], .arrive-now) .follow {
+    animation: follow 0.8s var(--ease-out-expo) both;
+    animation-delay: var(--follow-at, 300ms);
+  }
+
+  .js :is([data-reveal='parts'][data-shown], .arrive-now) .rule-t::before {
+    animation: draw 1s var(--ease-out-expo) 420ms both;
+  }
+
+  .js :is([data-reveal='parts'][data-shown], .arrive-now) .rule-b::after {
+    animation: draw 1s var(--ease-out-expo) both;
+    animation-delay: calc(420ms + min(var(--r, 1), 6) * 90ms);
+  }
+
+  .js :is([data-reveal='parts'][data-shown], .arrive-now) .arrive-arrow {
+    animation: arrive-arrow 0.7s var(--ease-out-expo) both;
+    animation-delay: calc(var(--follow-at, 500ms) + 220ms);
+  }
+
+  @keyframes rise-word {
+    from {
+      transform: translateY(calc(100% + 0.25em));
+    }
+  }
+
+  @keyframes follow {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+
+  @keyframes draw {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  @keyframes arrive-arrow {
+    from {
+      opacity: 0;
+      transform: translateX(-12px);
     }
   }
 }
@@ -141,6 +225,35 @@
       }
       to {
         transform: scaleX(1);
+      }
+    }
+  }
+}
+
+/* The second scroll-linked effect: the Stakes words light in reading order
+ * as the list moves up the screen, from its top at 80% of the viewport to
+ * its bottom at 45%. LitWords gives each word its slice of that window as
+ * --a and --b. Without support, JavaScript, motion or on paper, every word
+ * stays fully dark. */
+
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .js .lit-list {
+      view-timeline: --lit block;
+    }
+
+    .js .lit-list .lit {
+      animation: lit linear both;
+      animation-timeline: --lit;
+      animation-range: cover calc(20vh + (100% - 65vh) * var(--a)) cover calc(20vh + (100% - 65vh) * var(--b));
+    }
+
+    @keyframes lit {
+      from {
+        opacity: 0.22;
+      }
+      to {
+        opacity: 1;
       }
     }
   }

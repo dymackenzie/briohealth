@@ -5,8 +5,9 @@ import { ServiceRows, type ServiceRowItem } from './ServiceRows'
  * The three services as rows of serif text with their horizontal loops
  * (ServiceRows), in the order given. Used on the homepage and /services.
  * Only these plain fields cross to the client, not the service bodies.
+ * `now` draws the rows on first paint, for the page they open.
  */
-export function ServiceList({ order, label = 'Services' }: { order: ServiceSlug[]; label?: string }) {
+export function ServiceList({ order, label = 'Services', now = false }: { order: ServiceSlug[]; label?: string; now?: boolean }) {
   const items: ServiceRowItem[] = order.flatMap((slug) => {
     const service = getService(slug)
     if (!service) return []
@@ -22,5 +23,5 @@ export function ServiceList({ order, label = 'Services' }: { order: ServiceSlug[
     ]
   })
 
-  return <ServiceRows items={items} label={label} />
+  return <ServiceRows items={items} label={label} now={now} />
 }

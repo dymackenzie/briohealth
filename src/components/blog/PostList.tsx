@@ -1,7 +1,9 @@
 import Link from 'next/link'
+import type { CSSProperties } from 'react'
 
 import { Button } from '@/components/ui/Button'
 import { Field } from '@/components/ui/Field'
+import { Reveal } from '@/components/ui/Reveal'
 import { groupByMonth, shortDate } from '@/lib/dates'
 import { authorName } from '@/lib/wp/queries'
 import { decodeTitle, postSummary } from '@/lib/wp/renderContent'
@@ -65,35 +67,51 @@ export function PostLead({ posts }: { posts: WPPost[] }) {
  * The rest of the archive: the month in the left columns, its posts in the
  * right, each row the day as a serif numeral, the title, two lines of
  * excerpt and the author. 1px ink rules between rows (a sand hairline
- * vanishes into the grain); no cards.
+ * vanishes into the grain); no cards. Each month draws its rules in as it
+ * arrives; `firstNow` draws the first one on first paint, for pages 2 on,
+ * where it opens the page.
  */
-export function PostList({ posts }: { posts: WPPost[] }) {
+export function PostList({ posts, firstNow = false }: { posts: WPPost[]; firstNow?: boolean }) {
   return (
     <div className="container-x">
-      {groupByMonth(posts).map((group) => (
-        <section key={group.key} aria-labelledby={`month-${group.key}`} className="grid-12 pt-6">
-          <h2 id={`month-${group.key}`} className="col-span-12 text-meta lg:col-span-3 lg:pt-7">
-            {group.label}
-          </h2>
-          <ul className="col-span-12 lg:col-span-8 lg:col-start-4">
-            {group.items.map((post) => (
-              <li key={post.id} className="border-b border-ink">
-                <Link href={`/blog/${post.slug}`} className="group grid grid-cols-[3rem_1fr] gap-x-3 py-5 sm:grid-cols-[3.5rem_1fr]">
-                  <time dateTime={post.date} className="font-serif text-[2.25rem] leading-none font-medium tracking-[-0.02em]">
-                    <span className="sr-only">{shortDate(post.date, true)}</span>
-                    <span aria-hidden>{Number(post.date.slice(8, 10))}</span>
-                  </time>
-                  <div className="min-w-0">
-                    <h3 className="text-stat text-balance group-hover:text-teal-deep">{decodeTitle(post.title.rendered)}</h3>
-                    <p className="mt-1 line-clamp-2 text-base text-ink-soft">{postSummary(post, 200)}</p>
-                    <p className="mt-2 text-meta">{authorName(post)}</p>
-                  </div>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
+      {groupByMonth(posts).map((group, g) => {
+        const month = (
+          <>
+            <h2 id={`month-${group.key}`} className="col-span-12 text-meta follow lg:col-span-3 lg:pt-7">
+              {group.label}
+            </h2>
+            <ul className="col-span-12 lg:col-span-8 lg:col-start-4">
+              {group.items.map((post, i) => (
+                <li key={post.id} className="rule-b" style={{ '--r': i + 1 } as CSSProperties}>
+                  <Link href={`/blog/${post.slug}`} className="group follow grid grid-cols-[3rem_1fr] gap-x-3 py-5 sm:grid-cols-[3.5rem_1fr]">
+                    <time dateTime={post.date} className="font-serif text-[2.25rem] leading-none font-medium tracking-[-0.02em]">
+                      <span className="sr-only">{shortDate(post.date, true)}</span>
+                      <span aria-hidden>{Number(post.date.slice(8, 10))}</span>
+                    </time>
+                    <div className="min-w-0">
+                      <h3 className="text-stat text-balance group-hover:text-teal-deep">{decodeTitle(post.title.rendered)}</h3>
+                      <p className="mt-1 line-clamp-2 text-base text-ink-soft">{postSummary(post, 200)}</p>
+                      <p className="mt-2 text-meta">{authorName(post)}</p>
+                    </div>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </>
+        )
+
+        return (
+          <section key={group.key} aria-labelledby={`month-${group.key}`} className="pt-6">
+            {g === 0 && firstNow ? (
+              <div className="grid-12 arrive-now">{month}</div>
+            ) : (
+              <Reveal variant="parts" className="grid-12">
+                {month}
+              </Reveal>
+            )}
+          </section>
+        )
+      })}
     </div>
   )
 }

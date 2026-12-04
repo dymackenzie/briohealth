@@ -7,11 +7,13 @@ import { SelectionFlowers } from '@/components/brand/SelectionFlowers'
 import { AnnouncementBar } from '@/components/layout/AnnouncementBar'
 import { Footer } from '@/components/layout/Footer'
 import { Header } from '@/components/layout/Header'
+import { SmoothScroll } from '@/components/layout/SmoothScroll'
 import { TopBar } from '@/components/layout/TopBar'
 import { features } from '@/lib/features'
 import { siteOpenGraph } from '@/lib/seo'
 import { defaultDescription, site } from '@/lib/site'
 import { getSiteSettings } from '@/lib/wp/queries'
+import 'lenis/dist/lenis.css'
 import './globals.css'
 
 /* Both are variable fonts on Google Fonts, so no weight list is needed. */
@@ -97,6 +99,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <Header settings={settings} />
         {children}
         <Footer settings={settings} />
+        <SmoothScroll />
         {features.selectionFlowers && <SelectionFlowers />}
         <Analytics />
       </body>

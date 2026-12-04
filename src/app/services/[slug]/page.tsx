@@ -2,6 +2,7 @@ import { VideoHero } from '@/components/sections/VideoHero'
 import { Accordion } from '@/components/ui/Accordion'
 import { Button } from '@/components/ui/Button'
 import { Reveal } from '@/components/ui/Reveal'
+import { RiseWords } from '@/components/ui/Words'
 import { NarratedVideo } from '@/components/video/NarratedVideo'
 import { faqsFor } from '@/lib/content/faqs'
 import { getService, services } from '@/lib/content/services'
@@ -92,9 +93,9 @@ export default async function ServicePage(props: { params: Promise<{ slug: strin
           </Reveal>
 
           {faqs.length > 0 && (
-            <Reveal delay={80} className="mt-14">
-              <h2 className="text-h2">{service.faqHeading}</h2>
-              <div className="mt-6">
+            <Reveal variant="parts" className="mt-14">
+              <RiseWords as="h2" className="text-h2" text={service.faqHeading} />
+              <div className="follow mt-6">
                 <Accordion items={faqs.map(({ question, answer }) => ({ question, answer }))} />
               </div>
             </Reveal>

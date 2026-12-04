@@ -3,6 +3,7 @@ import Image from 'next/image'
 import { Garden } from '@/components/garden/Garden'
 import { GardenStill } from '@/components/garden/GardenStill'
 import { Button } from '@/components/ui/Button'
+import { RiseWords } from '@/components/ui/Words'
 import type { HomeContent } from '@/lib/content/home'
 import { photos } from '@/lib/content/photos'
 import { features } from '@/lib/features'
@@ -47,9 +48,7 @@ export function HomeHero({ content, cta }: { content: HomeContent['hero']; cta: 
         </div>
         <div className="container-x relative pt-6 pb-8 lg:flex lg:h-full lg:items-end lg:pb-12 lg:text-paper lg:[&_:focus-visible]:outline-paper lg:[&_h1]:text-paper">
           <div className="hero-copy max-w-[40rem]">
-            <h1 id="hero-heading" className={displayClass(content.heading)}>
-              {content.heading}
-            </h1>
+            <RiseWords as="h1" id="hero-heading" className={displayClass(content.heading)} text={content.heading} now start={450} />
             {content.sentence && <p className="text-tagline mt-3 lg:mt-4 lg:text-[1.5rem]">{content.sentence}</p>}
             <div className="mt-5 lg:mt-6">
               <Button href={BOOKING_PATH} size="lg">
@@ -66,9 +65,7 @@ export function HomeHero({ content, cta }: { content: HomeContent['hero']; cta: 
     <section aria-labelledby="hero-heading" className="container-edge relative overflow-x-clip">
       <div className="container-x pt-8 lg:pt-9">
         <div className="hero-copy grid lg:grid-cols-12 lg:items-baseline-last lg:gap-x-7">
-          <h1 id="hero-heading" className={`${displayClass(content.heading)} lg:col-span-8`}>
-            {content.heading}
-          </h1>
+          <RiseWords as="h1" id="hero-heading" className={`${displayClass(content.heading)} lg:col-span-8`} text={content.heading} now start={450} />
           {content.sentence && <p className="text-tagline mt-6 max-w-[26ch] lg:col-span-4 lg:mt-0">{content.sentence}</p>}
           <div className="mt-5 lg:col-span-4 lg:col-start-9">
             <Button href={BOOKING_PATH} size="lg">

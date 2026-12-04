@@ -102,6 +102,35 @@
   }
 }
 
+/* The 1px ink rules of the content lists, drawn as pseudo-elements so they
+ * can draw in from the left (motion.css). Components layer, so a utility
+ * like `max-sm:before:hidden` can still drop one. */
+@layer components {
+  .rule-t,
+  .rule-b {
+    position: relative;
+  }
+
+  .rule-t::before,
+  .rule-b::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    /* a border, not a fill: backgrounds drop out in print and in forced colors */
+    height: 0;
+    border-top: 1px solid var(--color-ink);
+    transform-origin: left;
+  }
+
+  .rule-t::before {
+    top: 0;
+  }
+
+  .rule-b::after {
+    bottom: 0;
+  }
+}
+
 /* Layout */
 
 @utility container-x {

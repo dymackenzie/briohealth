@@ -3,6 +3,7 @@ import { NewPatientForm } from '@/components/forms/NewPatientForm'
 import { PageHero } from '@/components/layout/PageHero'
 import { Accordion } from '@/components/ui/Accordion'
 import { Reveal } from '@/components/ui/Reveal'
+import { RiseWords } from '@/components/ui/Words'
 import { faqsFor } from '@/lib/content/faqs'
 import { pages } from '@/lib/content/pages'
 import { buildMetadata } from '@/lib/seo'
@@ -54,9 +55,9 @@ export default async function NewPatientPage() {
           </Reveal>
         </div>
 
-        <Reveal delay={160} className="col-span-12 max-w-[68ch] lg:col-span-5 lg:col-start-8">
-          <h2 className="text-h2">{page.faqHeading}</h2>
-          <div className="mt-6">
+        <Reveal variant="parts" className="col-span-12 max-w-[68ch] lg:col-span-5 lg:col-start-8">
+          <RiseWords as="h2" className="text-h2" text={page.faqHeading} />
+          <div className="follow mt-6">
             <Accordion items={faqsFor('booking').map(({ question, answer }) => ({ question, answer }))} />
           </div>
         </Reveal>

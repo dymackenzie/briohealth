@@ -2,6 +2,7 @@ import Image from 'next/image'
 
 import { Button } from '@/components/ui/Button'
 import { Reveal } from '@/components/ui/Reveal'
+import { RiseWords } from '@/components/ui/Words'
 import type { HomeContent } from '@/lib/content/home'
 import { BOOKING_PATH } from '@/lib/site'
 
@@ -14,11 +15,9 @@ import { BOOKING_PATH } from '@/lib/site'
 export function Trust({ content, cta }: { content: HomeContent['trust']; cta: string }) {
   return (
     <section aria-labelledby="trust-heading" className="container-x section-y">
-      <Reveal>
-        <h2 id="trust-heading" className="text-h2">
-          {content.heading}
-        </h2>
-        <p className="text-tagline mt-3">{content.sentence}</p>
+      <Reveal variant="parts">
+        <RiseWords as="h2" id="trust-heading" className="text-h2" text={content.heading} />
+        <p className="text-tagline follow mt-3">{content.sentence}</p>
       </Reveal>
 
       <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-7">
