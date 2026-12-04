@@ -230,6 +230,35 @@
   }
 }
 
+/* The second scroll-linked effect: the Stakes words light in reading order
+ * as the list moves up the screen, from its top at 80% of the viewport to
+ * its bottom at 45%. LitWords gives each word its slice of that window as
+ * --a and --b. Without support, JavaScript, motion or on paper, every word
+ * stays fully dark. */
+
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .js .lit-list {
+      view-timeline: --lit block;
+    }
+
+    .js .lit-list .lit {
+      animation: lit linear both;
+      animation-timeline: --lit;
+      animation-range: cover calc(20vh + (100% - 65vh) * var(--a)) cover calc(20vh + (100% - 65vh) * var(--b));
+    }
+
+    @keyframes lit {
+      from {
+        opacity: 0.22;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+  }
+}
+
 /* Selection flowers (`SelectionFlowers`): the petals open one by one while
  * `.on`, and fold back last-first when the selection lets go. Under reduced motion they appear and go at once. */
 
