@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useEffect, useId, useRef, useState, type CSSProperties, type FocusEvent } from 'react'
 import { ArrowRight, Plus } from '@phosphor-icons/react'
 
+import { ArrowSwap } from '@/components/ui/ArrowSwap'
 import { Figure } from '@/components/ui/Figure'
 import { watchReveal } from '@/components/ui/Reveal'
 import { useMediaQuery } from '@/components/video/hooks'
@@ -119,10 +120,10 @@ export function ServiceRows({ items, label, now = false }: { items: ServiceRowIt
                       <span>{item.title}</span>
                     </span>
                   </span>
-                  <ArrowRight
+                  <ArrowSwap
+                    icon={ArrowRight}
                     size={28}
-                    aria-hidden
-                    className={`arrive-arrow shrink-0 text-teal transition-transform duration-300 group-hover:translate-x-1.5 motion-reduce:transition-none ${lit ? 'translate-x-1.5' : ''}`}
+                    className={`arrive-arrow text-teal transition-transform duration-300 motion-reduce:transition-none ${lit ? 'translate-x-1.5' : ''}`}
                   />
                 </Link>
                 {inline && (

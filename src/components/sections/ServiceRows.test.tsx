@@ -39,7 +39,9 @@ describe('ServiceRows', () => {
 
   it('names each link by the service alone and keeps the media out of it', () => {
     for (const html of [render(desk), render({}), render({ hydrated: false }), render({}, { poster: null })]) {
-      expect(link(html)).toMatch(/^<a [^>]*href="\/services\/acupuncture"[^>]*><span class="text-h2"><span class="rise-w"><span>Acupuncture<\/span><\/span><\/span><svg/)
+      expect(link(html)).toMatch(
+        /^<a [^>]*href="\/services\/acupuncture"[^>]*><span class="text-h2"><span class="rise-w"><span>Acupuncture<\/span><\/span><\/span><span aria-hidden="true" class="relative inline-block/,
+      )
       expect(link(html)).not.toContain('<img')
       expect(link(html)).not.toContain('to come')
     }

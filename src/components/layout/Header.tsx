@@ -32,8 +32,8 @@ import { BOOKING_PATH, currentState, nav, type SiteSettings } from '@/lib/site'
  */
 
 const underline =
-  'relative after:absolute after:inset-x-3.5 after:bottom-1 after:h-[3px] after:bg-clay after:opacity-0 after:transition-opacity after:duration-200 ' +
-  'hover:after:opacity-100 aria-[current]:after:opacity-100 motion-reduce:after:transition-none'
+  'relative after:absolute after:inset-x-3.5 after:bottom-1 after:h-[3px] after:bg-clay after:origin-right after:scale-x-0 after:transition-transform after:duration-[450ms] ' +
+  'hover:after:origin-left hover:after:scale-x-100 aria-[current]:after:scale-x-100 motion-reduce:after:transition-none'
 
 const mobileCurrent =
   'aria-[current]:underline aria-[current]:decoration-clay aria-[current]:decoration-[3px] aria-[current]:underline-offset-4'

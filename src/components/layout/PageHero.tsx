@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { ArrowLeft } from '@phosphor-icons/react/dist/ssr'
 
+import { ArrowSwap } from '@/components/ui/ArrowSwap'
 import { Field } from '@/components/ui/Field'
 import { RiseWords } from '@/components/ui/Words'
 import { displayClass } from '@/lib/typography'
@@ -36,9 +37,9 @@ export function PageHero({
         {parent && (
           <Link
             href={parent.href}
-            className={`inline-flex items-center gap-1.5 text-small font-medium ${surface === 'tide' ? 'text-paper' : 'text-teal-deep'} underline-offset-4 hover:underline`}
+            className={`group inline-flex items-center gap-1.5 text-small font-medium ${surface === 'tide' ? 'text-paper' : 'text-teal-deep'} underline-offset-4 hover:underline`}
           >
-            <ArrowLeft size={16} aria-hidden />
+            <ArrowSwap icon={ArrowLeft} size={16} back />
             {parent.label}
           </Link>
         )}
