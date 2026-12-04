@@ -15,7 +15,8 @@ describe('HomeHero with the photo on', () => {
   })
 
   it('keeps the wireframe words and the booking button', () => {
-    expect(html).toContain(home.hero.heading)
+    expect(html).toContain(`aria-label="${home.hero.heading}"><span aria-hidden="true" class="rise arrive-now"`)
+    expect(html).not.toContain(`>${home.hero.heading}<`)
     expect(html).not.toContain('text-tagline')
     expect(html).toContain(`href="${BOOKING_PATH}"`)
   })

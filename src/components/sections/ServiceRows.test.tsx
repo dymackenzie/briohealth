@@ -39,10 +39,19 @@ describe('ServiceRows', () => {
 
   it('names each link by the service alone and keeps the media out of it', () => {
     for (const html of [render(desk), render({}), render({ hydrated: false }), render({}, { poster: null })]) {
-      expect(link(html)).toMatch(/^<a [^>]*href="\/services\/acupuncture"[^>]*><span class="text-h2">Acupuncture<\/span><svg/)
+      expect(link(html)).toMatch(/^<a [^>]*href="\/services\/acupuncture"[^>]*><span class="text-h2"><span class="rise-w"><span>Acupuncture<\/span><\/span><\/span><svg/)
       expect(link(html)).not.toContain('<img')
       expect(link(html)).not.toContain('to come')
     }
+  })
+
+  it('reveals its own rows, or draws them at once with now', () => {
+    const later = render({})
+    expect(later).toContain('data-reveal="parts"')
+    expect(later).toMatch(/<li class="rule-b" style="--r:1">/)
+    const now = renderToStaticMarkup(<ServiceRows label="Services" items={[row]} now />)
+    expect(now).toContain('arrive-now')
+    expect(now).not.toContain('data-reveal')
   })
 
   it('renders plain links before hydration (and without JavaScript): no panel, no buttons, no video', () => {

@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { ArrowLeft } from '@phosphor-icons/react/dist/ssr'
 
 import { Field } from '@/components/ui/Field'
+import { RiseWords } from '@/components/ui/Words'
 import { displayClass } from '@/lib/typography'
 
 /**
@@ -41,7 +42,7 @@ export function PageHero({
             {parent.label}
           </Link>
         )}
-        <h1 className={`${displayClass(title)} ${parent ? 'mt-5' : ''} max-w-[16ch]`}>{title}</h1>
+        <RiseWords as="h1" className={`${displayClass(title)} ${parent ? 'mt-5' : ''} max-w-[16ch]`} text={title} now />
         {lead && <p className="mt-6 max-w-[42ch] text-lede">{lead}</p>}
         {children}
       </div>

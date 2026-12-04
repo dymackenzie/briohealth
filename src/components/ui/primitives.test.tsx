@@ -6,6 +6,7 @@ import { Accordion } from './Accordion'
 import { Address } from './Address'
 import { Button } from './Button'
 import { Hours } from './Hours'
+import { Reveal } from './Reveal'
 import { StepList } from './StepList'
 
 const steps = [
@@ -166,6 +167,13 @@ describe('Button', () => {
     expect(internal).toMatch(/^<a [^>]*href="\/new-patient"/)
     expect(internal).not.toContain('target=')
     expect(renderToStaticMarkup(<Button href="https://yourbriohealth.janeapp.com">x</Button>)).toContain('target="_blank"')
+  })
+})
+
+describe('Reveal', () => {
+  it('marks a parts reveal, whose pieces animate instead of the block', () => {
+    expect(renderToStaticMarkup(<Reveal variant="parts">x</Reveal>)).toContain('data-reveal="parts"')
+    expect(renderToStaticMarkup(<Reveal>x</Reveal>)).toContain('data-reveal="up"')
   })
 })
 

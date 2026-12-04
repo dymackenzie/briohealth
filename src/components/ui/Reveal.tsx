@@ -48,16 +48,19 @@ export function watchReveal(node: Element, show: () => void): () => void {
  * Fade and rise on scroll. The hidden state lives in motion.css behind the
  * `.js` class, so the page renders complete if JavaScript never runs, and
  * reduced motion turns the transition off in CSS. Sections stagger children
- * with `delay` in 60-80ms steps.
+ * with `delay` in 60-80ms steps. A `parts` reveal doesn't move itself: the
+ * pieces inside it do (words rising, rules drawing), once it's shown.
  */
 export function Reveal({
   as: Tag = 'div',
+  variant = 'up',
   delay = 0,
   className = '',
   'aria-hidden': ariaHidden,
   children,
 }: {
   as?: ElementType
+  variant?: 'up' | 'parts'
   delay?: number
   className?: string
   'aria-hidden'?: boolean | 'true'
@@ -75,7 +78,7 @@ export function Reveal({
   return (
     <Tag
       ref={ref}
-      data-reveal="up"
+      data-reveal={variant}
       data-shown={shown || undefined}
       style={delay ? ({ '--reveal-delay': `${delay}ms` } as CSSProperties) : undefined}
       className={className}

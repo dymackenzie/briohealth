@@ -2,6 +2,7 @@ import Image from 'next/image'
 
 import { Button } from '@/components/ui/Button'
 import { Field } from '@/components/ui/Field'
+import { RiseWords } from '@/components/ui/Words'
 import { LoopVideo } from '@/components/video/LoopVideo'
 import type { Photo } from '@/lib/content/photos'
 import { BOOKING_PATH } from '@/lib/site'
@@ -36,7 +37,7 @@ export function VideoHero({
 }) {
   const copy = (surface: 'tide' | 'dark') => (
     <div className={`container-x relative flex h-full flex-col justify-end ${surface === 'dark' ? 'pb-10 lg:pb-14' : ''}`}>
-      <h1 className={`${displayClass(title)} max-w-[14ch] ${surface === 'dark' ? 'text-paper' : ''}`}>{title}</h1>
+      <RiseWords as="h1" className={`${displayClass(title)} max-w-[14ch] ${surface === 'dark' ? 'text-paper' : ''}`} text={title} now />
       <div className="mt-6">
         <Button href={BOOKING_PATH}>{ctaLabel}</Button>
       </div>

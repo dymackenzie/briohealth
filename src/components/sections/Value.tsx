@@ -3,6 +3,7 @@ import { HandHeart, Path, Plant, Scales } from '@phosphor-icons/react/dist/ssr'
 
 import { Button } from '@/components/ui/Button'
 import { Reveal } from '@/components/ui/Reveal'
+import { RiseWords } from '@/components/ui/Words'
 import type { HomeContent, ValueIcon } from '@/lib/content/home'
 import { BOOKING_PATH } from '@/lib/site'
 
@@ -24,11 +25,9 @@ export function Value({ content, cta }: { content: HomeContent['value']; cta: st
   return (
     <section aria-labelledby="value-heading" className="bg-grey">
       <div className="container-x section-y lg:max-w-none lg:pr-[var(--edge)] lg:pl-12">
-        <Reveal>
-          <h2 id="value-heading" className="text-h2">
-            {content.heading}
-          </h2>
-          <p className="text-tagline mt-3 max-w-[30ch]">{content.sentence}</p>
+        <Reveal variant="parts">
+          <RiseWords as="h2" id="value-heading" className="text-h2" text={content.heading} />
+          <p className="text-tagline follow mt-3 max-w-[30ch]">{content.sentence}</p>
         </Reveal>
         <ul className="mt-8 grid gap-8 sm:grid-cols-2 sm:gap-x-7">
           {content.points.map((point, i) => {

@@ -18,7 +18,7 @@ export default function ServicesPage() {
     <main id="main">
       <PageHero title="Services" bud={<Bud size="small" colour="teal" hideBelow={false} className="top-10 right-[18%]" />} />
       <div className="container-x pb-[var(--section-y)]">
-        <ServiceList order={services.map((s) => s.slug)} />
+        <ServiceList order={services.map((s) => s.slug)} now />
       </div>
     </main>
   )

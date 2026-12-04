@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation'
+import type { CSSProperties } from 'react'
 
 import { Bud } from '@/components/brand/Bud'
 import { ContactForm } from '@/components/forms/ContactForm'
@@ -8,6 +9,7 @@ import { Figure } from '@/components/ui/Figure'
 import { QuoteList } from '@/components/ui/QuoteList'
 import { Reveal } from '@/components/ui/Reveal'
 import { StepList } from '@/components/ui/StepList'
+import { RiseWords } from '@/components/ui/Words'
 import { pages } from '@/lib/content/pages'
 import { features } from '@/lib/features'
 import { buildMetadata } from '@/lib/seo'
@@ -70,10 +72,8 @@ export default async function PickleballPage() {
 
       <Field as="section" aria-labelledby="pickleball-steps" className="py-10 lg:py-12">
         <div className="container-x">
-          <Reveal>
-            <h2 id="pickleball-steps" className="text-h2">
-              {page.stepsHeading}
-            </h2>
+          <Reveal variant="parts">
+            <RiseWords as="h2" id="pickleball-steps" className="text-h2" text={page.stepsHeading} />
           </Reveal>
           <Reveal delay={80}>
             <StepList steps={page.steps} surface="tide" className="mt-8 gap-x-8 lg:grid-cols-3" />
@@ -101,20 +101,18 @@ export default async function PickleballPage() {
         </section>
 
         <section aria-labelledby="pickleball-services" className="mt-12 grid-12 gap-y-8">
-          <Reveal className="col-span-12 lg:col-span-6">
-            <h2 id="pickleball-services" className="text-h2">
-              {page.servicesHeading}
-            </h2>
-            <p className="mt-3 max-w-[56ch]">{page.servicesIntro}</p>
-            <h3 className="mt-6 text-h3">{page.offeringsHeading}</h3>
-            <ul className="mt-3 border-t border-ink">
-              {page.offerings.map((o) => (
-                <li key={o.name} className="border-b border-ink py-4">
-                  <p className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+          <Reveal variant="parts" className="col-span-12 lg:col-span-6">
+            <RiseWords as="h2" id="pickleball-services" className="text-h2" text={page.servicesHeading} />
+            <p className="follow mt-3 max-w-[56ch]">{page.servicesIntro}</p>
+            <h3 className="follow mt-6 text-h3">{page.offeringsHeading}</h3>
+            <ul className="rule-t mt-3">
+              {page.offerings.map((o, i) => (
+                <li key={o.name} className="rule-b py-4" style={{ '--r': i + 1 } as CSSProperties}>
+                  <p className="follow flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
                     <span className="font-serif text-[1.375rem] leading-tight font-medium tracking-[-0.01em]">{o.name}</span>
                     <span className="font-medium">{o.price}</span>
                   </p>
-                  <p className="mt-1.5 max-w-[56ch]">{o.detail}</p>
+                  <p className="follow mt-1.5 max-w-[56ch]">{o.detail}</p>
                 </li>
               ))}
             </ul>
@@ -130,27 +128,27 @@ export default async function PickleballPage() {
         </section>
 
         <section aria-labelledby="pickleball-quotes" className="mt-12 border-t border-grey pt-10">
-          <h2 id="pickleball-quotes" className="text-h2">
-            {page.quotesHeading}
-          </h2>
+          <Reveal variant="parts">
+            <RiseWords as="h2" id="pickleball-quotes" className="text-h2" text={page.quotesHeading} />
+          </Reveal>
           <QuoteList items={page.quotes} columns className="mt-6" />
         </section>
 
         <section aria-labelledby="pickleball-form" className="mt-12 border-t border-grey pt-10">
           {features.contactForm ? (
             <>
-              <h2 id="pickleball-form" className="text-h2">
-                {page.formHeading}
-              </h2>
+              <Reveal variant="parts">
+                <RiseWords as="h2" id="pickleball-form" className="text-h2" text={page.formHeading} />
+              </Reveal>
               <div className="mt-6 max-w-[64ch]">
                 <ContactForm phone={settings.phone} phoneHref={settings.phoneHref} topic="lesson" />
               </div>
             </>
           ) : (
             <div className="flex flex-wrap items-baseline gap-x-10 gap-y-3">
-              <h2 id="pickleball-form" className="text-h2">
-                {page.formHeading}
-              </h2>
+              <Reveal variant="parts">
+                <RiseWords as="h2" id="pickleball-form" className="text-h2" text={page.formHeading} />
+              </Reveal>
               <a href={settings.phoneHref} className="text-h3 link-quiet">
                 {settings.phone}
               </a>

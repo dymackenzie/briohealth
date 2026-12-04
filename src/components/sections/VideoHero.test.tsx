@@ -11,6 +11,7 @@ describe('VideoHero', () => {
     const html = renderToStaticMarkup(<VideoHero {...base} still={null} loop={null} />)
     expect(html).toContain('data-surface="tide"')
     expect(html).toContain('<h1')
+    expect(html).toContain('class="rise arrive-now"')
     expect(html).toContain('Acupuncture')
     expect(html).toContain('href="/new-patient"')
     expect(html).not.toContain('<video')
