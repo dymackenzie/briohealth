@@ -281,6 +281,7 @@ const np = 'new_patient'
 const newPatient = pageGroup('brio_new_patient', 'New Patient page', 'template-new-patient.php', [
   headingField(np),
   f.url(np, 'video_url', 'Welcome video', 'The MP4 in the media library (copy its URL). Plays with controls, never by itself.'),
+  f.text(np, 'intro_heading', 'Intro heading', 'Under the video, e.g. "New Patients Start Here". Under 60 characters.', { maxlength: 60 }),
   f.wysiwyg(np, 'intro', 'Intro', `The paragraphs and the three booking steps above the questions. ${VERBATIM}`),
   f.text(np, 'statements_heading', 'Questions heading', 'e.g. "Step 1: Answer the 3 questions below". Under 80 characters.', { maxlength: 80 }),
   f.repeater(np, 'statements', 'The three statements', 'Each must be ticked before "Get Started" works. Exactly three.', [

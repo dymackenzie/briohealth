@@ -41,8 +41,9 @@ export default async function NewPatientPage() {
             </video>
           </Reveal>
 
-          <Reveal delay={80} className="prose-post prose-page mt-10">
-            {renderContent(page.intro)}
+          <Reveal variant="parts" className="mt-10">
+            <RiseWords as="h2" className="text-h2" text={page.introHeading} />
+            <div className="follow prose-post prose-page mt-6">{renderContent(page.intro)}</div>
           </Reveal>
 
           <Reveal delay={120} className="mt-12">

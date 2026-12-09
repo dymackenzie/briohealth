@@ -5,8 +5,11 @@ import { reviewsUrl } from '@/lib/site'
 /** Spot checks against the second wireframe (2026-10-24) and the first round's reading notes. */
 describe('homepage content is the wireframe, verbatim', () => {
   it('hero', () => {
-    // the tagline is out for now (Dr. Jeff, 2026-11-10)
-    expect(home.hero).toEqual({ heading: 'Reclaim Your Vitality Naturally' })
+    // Dr. Jeff's new tagline (2026-12-03)
+    expect(home.hero).toEqual({
+      heading: 'End Everyday Fatigue. Restore Your Natural Energy.',
+      sentence: 'Personalized naturopathic care—rooted in tradition and guided by science—to help you feel like yourself again.',
+    })
   })
 
   it('stakes', () => {

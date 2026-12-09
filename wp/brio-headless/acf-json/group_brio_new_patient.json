@@ -40,6 +40,26 @@
             "placeholder": ""
         },
         {
+            "key": "field_new_patient_intro_heading",
+            "label": "Intro heading",
+            "name": "intro_heading",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Under the video, e.g. \"New Patients Start Here\". Under 60 characters.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": 60,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
             "key": "field_new_patient_intro",
             "label": "Intro",
             "name": "intro",

@@ -3,7 +3,8 @@ import type { ServiceSlug } from './services'
 /**
  * The live pages' FAQ accordions, word for word (book-now 5913,
  * naturopathic 6066, acupuncture-3 6040, i-v-therapy 6033), in their
- * order. Fees live only here, inside the cost answers, as on the live
+ * order; the booking ones are Dr. Jeff's December rewrite (2026-12-03), in
+ * his order. Fees live only here, inside the cost answers, as on the live
  * site, with the fees from the second wireframe (2026-10-24). Multi-line
  * answers keep their line breaks as "\n"; the Accordion renders them
  * whitespace-pre-line. These become `faq` CPT entries.
@@ -18,41 +19,42 @@ export interface FaqItem {
 }
 
 export const faqs: FaqItem[] = [
-  // Book Now page
-  {
-    group: 'booking',
-    question: 'What is your cancellation policy?',
-    answer:
-      'We have a strict 48-hour cancellation policy.Late cancellations or no-shows will require full payment of the missed visit or treatment. Missed appointments due to emergencies will be handled on a case-by-case basis.',
-  },
+  // New Patient page
   {
     group: 'booking',
     question: 'Which appointment should I book?',
     answer:
-      'ALL new patients begin with a VIRTUAL initial appointment.You will meet with Dr. Lee virtually for 30 minutes, at which time a health history is taken and a tailored treatment plan will be created.',
+      'Every new patient starts with a 30-minute virtual initial appointment with Dr. Lee, where we review your health history and create a personalized treatment plan.',
   },
   {
     group: 'booking',
     question: 'I am not comfortable with a virtual visit, can I see Dr. Lee in person for my initial consultation?',
     answer:
-      'In-person visits are prioritized for physical exams and in-clinic treatments only. However, give us a call and we will do our best to accommodate an in-person visit.',
+      'Our standard process begins with a virtual visit so Dr. Lee can review your history first, reserving in-person time for physical exams and hands-on treatments. That said, give us a call—we’re happy to talk through your options and do what we can to help.',
+  },
+  {
+    group: 'booking',
+    question: 'What is your cancellation policy?',
+    answer:
+      'Please give us at least 48 hours’ notice if your plans change. Since Dr. Lee is often booked out in advance, early notice is appreciated as a courtesy to other patients waiting for an opening. Late cancellations or no-shows require full payment, while emergencies are reviewed case by case.',
   },
   {
     group: 'booking',
     question: 'Do you offer direct billing for private insurance?',
     answer:
-      'We currently do not offer direct billing. Patients pay for the treatment and submit receipts to their insurance provider for reimbursement.',
+      'We don’t offer direct billing right now. Patients pay for their appointment upfront and receive a detailed receipt to submit to their insurance company for reimbursement.',
   },
   {
     group: 'booking',
     question: 'What forms of payments do you accept?',
-    answer: 'Brio Health is a cashless clinic. We accept debit and credit cards only (Visa, MasterCard, American Express).',
+    answer:
+      'We operate as a cashless clinic and accept debit or credit cards (Visa, Mastercard, and American Express). Cash is not accepted on site.',
   },
   {
     group: 'booking',
     question: 'Why is a credit card kept on file?',
     answer:
-      'Having a credit card on file simplifies the booking and payment process.This saves time and keeps patient costs low. All credit card information is encrypted and stored securely on Stripe Payments.',
+      'Keeping a card on file streamlines booking and checkout, saving time for you and helping keep our operating costs—and patient fees—low. All card details are encrypted and securely stored through Stripe Payments.',
   },
 
   // Naturopathic Medicine page
