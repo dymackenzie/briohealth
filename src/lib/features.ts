@@ -12,8 +12,8 @@ export const features = {
   contactForm: false,
   /** The footer signup, while the clinic moves from Mailchimp to Cyberimpact (2026-10-06). */
   newsletter: false,
-  /** The Pickleball page: a 404, out of the footer and the sitemap (2026-10-07). */
-  pickleball: false,
+  /** The Pickleball page; off, it's a 404 and out of the footer and the sitemap (off 2026-10-07, back on at Dr. Jeff's ask 2026-12-03). */
+  pickleball: true,
   /** The homepage hero: the wireframe's full-width photo, or false for the herb garden (2026-11-07). */
   heroPhoto: true,
   /** Flowers on selected text: on under `yarn dev`, off in production builds until it's signed off (2026-11-07). */
