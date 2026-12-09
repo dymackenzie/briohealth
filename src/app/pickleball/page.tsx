@@ -127,14 +127,14 @@ export default async function PickleballPage() {
           </Reveal>
         </section>
 
-        <section aria-labelledby="pickleball-quotes" className="mt-12 border-t border-grey pt-10">
+        <section aria-labelledby="pickleball-quotes" className="mt-16">
           <Reveal variant="parts">
             <RiseWords as="h2" id="pickleball-quotes" className="text-h2" text={page.quotesHeading} />
           </Reveal>
           <QuoteList items={page.quotes} columns className="mt-6" />
         </section>
 
-        <section aria-labelledby="pickleball-form" className="mt-12 border-t border-grey pt-10">
+        <section aria-labelledby="pickleball-form" className="mt-16">
           {features.contactForm ? (
             <>
               <Reveal variant="parts">

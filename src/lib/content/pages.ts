@@ -19,24 +19,28 @@ export const pages = {
 `,
     photos: slots.about,
   },
-  // The live Book Now page (5913), verbatim. The three statements are the
-  // screening the live form does before it hands over to Jane.
+  // The live Book Now page (5913), with everything under the video from
+  // Dr. Jeff's December rewrite (2026-12-03), verbatim. The three
+  // statements are the screening the live form does before it hands over
+  // to Jane.
   newPatient: {
     title: 'Welcome to Brio Health',
     videoUrl: `${WP_UPLOADS_URL}/2026/11/new-patient-welcome-gentle.mp4`,
+    introHeading: 'New Patients Start Here',
     intro: `
-<p>Whether you are booking a Naturopathic Medicine, Acupuncture or I.V. Therapy visit, all patients will begin with an <strong>assessment consultation</strong> with Dr. Lee.</p>
-<p>The assessment consultation will be done as an <strong>online virtual visit</strong> followed by an <strong>in person</strong> visit.</p>
-<p>Here are the steps to booking your appointment:</p>
-<p><strong>Step 1:</strong> Answer the 3 questions below and click the “Get Started” button.</p>
-<p><strong>Step 2:</strong> Book the first available appointment with Dr. Lee.</p>
-<p><strong>Step 3:</strong> Fill out and submit the online intake form as soon as possible so that Dr. Lee can prepare for your visit.</p>
+<p>Whether you are coming in for Naturopathic Medicine, Acupuncture, or I.V. Therapy, all new patients start with an assessment consultation with Dr. Lee. This assessment consultation is done online, followed by an in-person visit.</p>
+<h3>How to Book</h3>
+<ol>
+<li><strong>Answer 3 quick questions:</strong> Complete the questions below and click Get Started.</li>
+<li><strong>Select your initial visit:</strong> On the booking page, choose Online Initial Assessment Consultation (Virtual).</li>
+<li><strong>Lock in your time &amp; intake:</strong> Pick an open slot, add your credit card to hold the spot (you won’t be charged until your visit), and fill out the intake form.</li>
+</ol>
 `,
-    statementsHeading: 'Step 1: Answer the 3 questions below',
+    statementsHeading: 'Let’s get started',
     statements: [
-      'I understand that working with Dr. Lee is not about quick fixes. I understand that true healing takes time and I am committed to doing my best on this health journey.',
-      'I understand that Dr. Lee’s practice is focused on Proactive Healthcare, and he is currently not focusing on Cancer Care, Pediatric Care & Women’s Hormonal Healthcare.',
-      'I understand that the initial assessment consultation is an online virtual visit and the second visit will be done in person. Virtual appointments are on: Monday, Tuesday, Thursday & Saturday. In person appointments (Acupuncture, I.V. Therapy, Naturopathic visits) are on: Monday, Tuesday & Thursday.',
+      '1. Commitment to care: I understand that working with Dr. Lee is not about quick fixes, and I commit to doing my best as true healing takes time.',
+      '2. Focus of practice: I understand that Dr. Lee focuses on Proactive Healthcare and is not currently accepting new focus cases for Cancer Care, Pediatric Care, or Women’s Hormonal Healthcare.',
+      '3. Visit format & schedule: I understand my initial assessment is an online virtual visit, followed by an in-person visit (for Acupuncture, I.V. Therapy, or Naturopathic care). Virtual hours: Mon, Tue, Thu & Sat. In-person hours: Mon, Tue & Thu.',
     ],
     faqHeading: 'FAQ’s',
     /** Ours: UI chrome for people who have already been screened. */

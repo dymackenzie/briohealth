@@ -46,7 +46,8 @@
    * The serif carries display type; Funnel Display only sets numerals.
    * Display and h2 went up about 18% so titles stand out (Dr. Jeff, 2026-11-10). */
   --fs-display: clamp(2.75rem, 5.5vw, 5rem);
-  --fs-display-long: clamp(2.75rem, 5.5vw, 5rem);
+  /* past 28 characters: the two-sentence hero fits two lines from md, phones keep 44px (2026-12-03) */
+  --fs-display-long: clamp(2.75rem, 3.5vw, 3.125rem);
   --fs-tagline: clamp(1.1875rem, 1.6vw, 1.4375rem);
   --fs-h2: clamp(2rem, 3.3vw, 3rem);
   --fs-quote: clamp(1.375rem, 2.1vw, 1.875rem);

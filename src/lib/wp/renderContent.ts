@@ -43,8 +43,12 @@ const NOISE = new Set(['style', 'script', 'noscript', 'link', 'meta', 'form'])
 /** Avada's schema.org spans, hidden by CSS we no longer ship. */
 const HIDDEN = ['rich-snippet-hidden', 'screen-reader-text', 'fusion-meta-hidden']
 
-/** Avada's "recent posts" block: WordPress fills it in, not the writer, and the blog lists them anyway. */
-const WIDGETS = ['fusion-recent-posts']
+/**
+ * Avada's more-posts blocks (the recent posts widget, the blog element):
+ * WordPress fills them in, not the writer, linking to the old site. The
+ * post page draws its own in their place (`more`).
+ */
+const MORE_POSTS = ['fusion-recent-posts', 'fusion-blog-shortcode']
 
 /**
  * Uploads from the pre-WordPress Drupal site. The files are gone (404 on the
@@ -70,7 +74,7 @@ function isFusionWrapper(node: Element): boolean {
 
 function isNoise(el: Element): boolean {
   if (NOISE.has(el.tagName)) return true
-  if (classes(el).some((c) => HIDDEN.includes(c) || WIDGETS.includes(c))) return true
+  if (classes(el).some((c) => HIDDEN.includes(c) || MORE_POSTS.includes(c))) return true
 
   if (el.tagName !== 'img') return false
   const src = el.properties.dataOrigSrc || el.properties.src
@@ -149,6 +153,22 @@ function columnWidths() {
       if (!width) return
       const [part, whole] = width.slice(5).split('-').map(Number)
       node.properties.style = `--w:${(part / whole).toFixed(4)}`
+    })
+  }
+}
+
+/**
+ * Avada's separator, when it draws a line (it holds a border div): the
+ * writer's rule between the parts of a post. One without is a spacer and
+ * goes with the other wrappers.
+ */
+function keepRules() {
+  return (tree: Root) => {
+    visit(tree, 'element', (node, index, parent) => {
+      if (!parent || index === undefined || !classes(node).includes('fusion-separator')) return
+      if (!holds(node, (el) => classes(el).includes('fusion-separator-border'))) return
+      parent.children.splice(index, 1, { type: 'element', tagName: 'hr', properties: {}, children: [] })
+      return SKIP
     })
   }
 }
@@ -446,6 +466,7 @@ const processor = unified()
   .use(dropNoise)
   .use(convertShortcodes)
   .use(vetEmbeds)
+  .use(keepRules)
   .use(unwrapFusion)
   .use(cleanAttributes)
   .use(dropEmpty)
@@ -458,6 +479,7 @@ const columnProcessor = unified()
   .use(dropNoise)
   .use(convertShortcodes)
   .use(vetEmbeds)
+  .use(keepRules)
   .use(keepColumns)
   .use(unwrapFusion)
   .use(cleanAttributes)
@@ -516,13 +538,15 @@ function promoteTitle(tree: Root, title: string): boolean {
  * laid out in Avada columns (the recent ones: photo, title and byline across
  * the top, a photo beside the text) keeps them, and its own title heading is
  * the page's h1 (`ownTitle`), so the page adds no header of its own. Any
- * other post renders as renderContent does.
+ * other post renders as renderContent does. `more` is true when the writer
+ * ended it on a more-posts block, always the last thing in the post.
  */
 export function renderPost(html: string, title: string) {
-  if (!HAS_COLUMNS.test(html)) return { content: renderContent(html, { title }), columns: false, ownTitle: false }
+  const more = MORE_POSTS.some((name) => html.includes(name))
+  if (!HAS_COLUMNS.test(html)) return { content: renderContent(html, { title }), columns: false, ownTitle: false, more }
   const tree = columnProcessor.runSync(columnProcessor.parse(html)) as Root
   const ownTitle = promoteTitle(tree, title)
-  return { content: toJsxRuntime(tree, { Fragment, jsx, jsxs }), columns: true, ownTitle }
+  return { content: toJsxRuntime(tree, { Fragment, jsx, jsxs }), columns: true, ownTitle, more }
 }
 
 /**

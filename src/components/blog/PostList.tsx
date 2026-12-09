@@ -1,11 +1,14 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import type { CSSProperties } from 'react'
+import { ArrowRight } from '@phosphor-icons/react/dist/ssr'
 
+import { ArrowSwap } from '@/components/ui/ArrowSwap'
 import { Button } from '@/components/ui/Button'
 import { Field } from '@/components/ui/Field'
 import { Reveal } from '@/components/ui/Reveal'
 import { groupByMonth, shortDate } from '@/lib/dates'
-import { authorName } from '@/lib/wp/queries'
+import { authorName, featuredImage } from '@/lib/wp/queries'
 import { decodeTitle, postSummary } from '@/lib/wp/renderContent'
 import type { WPPost } from '@/lib/wp/types'
 
@@ -60,6 +63,54 @@ export function PostLead({ posts }: { posts: WPPost[] }) {
         </ul>
       )}
     </>
+  )
+}
+
+/**
+ * The writer's more-posts block at the end of a post (Avada's recent posts
+ * or blog element), drawn the site's way: three across from md, no boxes.
+ * Each is one link: the featured image at its own ratio (a portrait cut to
+ * 4/5) when there is one, the date and author, the serif title, three lines
+ * of summary and a quiet "Read more".
+ */
+export function MorePosts({ posts }: { posts: WPPost[] }) {
+  if (!posts.length) return null
+
+  return (
+    <section aria-labelledby="more-posts" className="mt-12">
+      <h2 id="more-posts" className="sr-only">
+        More posts
+      </h2>
+      <ul className="grid gap-x-8 gap-y-12 md:grid-cols-3">
+        {posts.map((post) => {
+          const image = featuredImage(post)
+          const ratio = image?.width && image.height ? Math.max(image.width / image.height, 4 / 5) : 3 / 2
+          return (
+            <li key={post.id}>
+              <Link href={`/blog/${post.slug}`} className="group block">
+                {image && (
+                  <div className="relative mb-4 overflow-hidden rounded-brand bg-grey" style={{ aspectRatio: ratio }}>
+                    <Image src={image.url} alt="" fill sizes="(min-width: 768px) 320px, 100vw" className="object-cover" />
+                  </div>
+                )}
+                <p className="text-meta">
+                  <time dateTime={post.date}>{shortDate(post.date, true)}</time>
+                  <span aria-hidden> • </span>
+                  <span className="sr-only">, </span>
+                  {authorName(post)}
+                </p>
+                <h3 className="mt-2 text-stat text-balance group-hover:text-teal-deep">{decodeTitle(post.title.rendered)}</h3>
+                <p className="mt-2 line-clamp-3 text-base text-ink-soft">{postSummary(post, 200)}</p>
+                <span className="mt-3 inline-flex items-center gap-1.5 font-medium text-teal-deep underline decoration-1 underline-offset-4 group-hover:decoration-2">
+                  Read more
+                  <ArrowSwap icon={ArrowRight} size={18} />
+                </span>
+              </Link>
+            </li>
+          )
+        })}
+      </ul>
+    </section>
   )
 }
 

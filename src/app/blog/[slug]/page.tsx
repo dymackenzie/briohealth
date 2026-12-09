@@ -2,12 +2,13 @@ import Image from 'next/image'
 import { notFound } from 'next/navigation'
 
 import { HideBrokenImages } from '@/components/blog/HideBrokenImages'
+import { MorePosts } from '@/components/blog/PostList'
 import { Button } from '@/components/ui/Button'
 import { shortDate } from '@/lib/dates'
 import { articleJsonLd, breadcrumbJsonLd, JsonLd } from '@/lib/jsonld'
 import { buildMetadata } from '@/lib/seo'
 import { absoluteUrl, BOOKING_PATH } from '@/lib/site'
-import { authorName, featuredImage, getPost, getSiteSettings } from '@/lib/wp/queries'
+import { authorName, featuredImage, getPost, getPosts, getSiteSettings } from '@/lib/wp/queries'
 import { decodeTitle, postSummary, renderPost, showsImage } from '@/lib/wp/renderContent'
 
 export const revalidate = 3600
@@ -70,7 +71,9 @@ export default async function PostPage(props: { params: Promise<{ slug: string }
   const url = absoluteUrl(`/blog/${post.slug}`)
   const author = authorName(post)
   // A post in columns gets the width they need, and leads with its own title and byline.
-  const { content, columns, ownTitle } = renderPost(post.content.rendered, title)
+  const { content, columns, ownTitle, more } = renderPost(post.content.rendered, title)
+  // Where the writer ended on more posts: the newest three besides this one, from the index's cached first page.
+  const others = more ? (await getPosts()).posts.filter((p) => p.id !== post.id).slice(0, 3) : []
 
   return (
     <main id="main">
@@ -136,6 +139,7 @@ export default async function PostPage(props: { params: Promise<{ slug: string }
 
             <div className={`${ownTitle ? 'pt-10 lg:pt-14' : 'mt-8'} pb-[var(--section-y)]`}>
               <HideBrokenImages className={columns ? 'prose-post max-w-none!' : 'prose-post'}>{content}</HideBrokenImages>
+              <MorePosts posts={others} />
 
               <aside className="mt-14 border-t border-ink pt-8">
                 <Button href={BOOKING_PATH}>{settings.ctaLabel}</Button>

@@ -17,7 +17,7 @@ export type ValueIcon = 'path' | 'plant' | 'scales' | 'hand-heart'
 export interface HomeContent {
   hero: {
     heading: string
-    // Dr. Jeff took the tagline out to see the hero without it (2026-11-10)
+    // optional: the hero was tried without it (2026-11-10)
     sentence?: string
   }
   stakes: {
@@ -54,8 +54,10 @@ export interface HomeContent {
 }
 
 export const home: HomeContent = {
+  // Dr. Jeff's new tagline (2026-12-03)
   hero: {
-    heading: 'Reclaim Your Vitality Naturally',
+    heading: 'End Everyday Fatigue. Restore Your Natural Energy.',
+    sentence: 'Personalized naturopathic care—rooted in tradition and guided by science—to help you feel like yourself again.',
   },
 
   stakes: {

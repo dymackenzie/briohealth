@@ -494,6 +494,27 @@ describe('renderPost', () => {
     expect(renderToStaticMarkup(<>{content}</>)).toContain('<h1 class="post-title">Better Sleep</h1>')
   })
 
+  it("draws the writer's separators as rules and drops spacers", () => {
+    const rule = '<div class="fusion-separator"><div class="fusion-separator-border sep-single sep-solid"></div></div>'
+    const spacer = '<div class="fusion-separator fusion-full-width-sep"></div>'
+    const { content } = renderPost(post + row(col('1_1', rule + spacer)), 'Better Sleep')
+    expect(renderToStaticMarkup(<>{content}</>).match(/<hr\/>/g)).toHaveLength(1)
+  })
+
+  it('keeps the dropcap on a numbered step', () => {
+    const { content } = renderPost(row(col('1_6', '<span class="fusion-dropcap dropcap dropcap-boxed">1</span>'), col('1_2', '<h3>Step</h3>')), 'Better Sleep')
+    expect(renderToStaticMarkup(<>{content}</>)).toContain('<span class="dropcap dropcap-boxed">1</span>')
+  })
+
+  it('drops a more-posts block and says the post ended on one', () => {
+    const grid = '<div class="fusion-blog-shortcode"><article><h2><a href="https://yourbriohealth.com/other/">Other post</a></h2></article></div>'
+    const recent = '<div class="fusion-recent-posts"><article><h4><a href="https://yourbriohealth.com/other/">Other post</a></h4></article></div>'
+    const inColumns = renderPost(post + row(col('1_1', grid)), 'Better Sleep')
+    const classic = renderPost(`<p>Body</p>${recent}`, 'Better Sleep')
+    expect([inColumns.more, classic.more, renderPost(post, 'Better Sleep').more]).toEqual([true, true, false])
+    expect(renderToStaticMarkup(<>{inColumns.content}{classic.content}</>)).not.toContain('Other post')
+  })
+
   it('renders a post without columns as renderContent does', () => {
     const html = row(col('1_1', '<h2>Better Sleep</h2><p>Body</p>'))
     const { content, columns, ownTitle } = renderPost(html, 'Better Sleep')

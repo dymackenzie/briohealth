@@ -81,8 +81,15 @@ describe('faqs are the live answers, grouped by page', () => {
     )
   })
 
-  it('starts the booking FAQs with the cancellation policy', () => {
-    expect(faqsFor('booking')[0].question).toBe('What is your cancellation policy?')
-    expect(faqsFor('booking')[3].answer).toContain('We currently do not offer direct billing.')
+  it('keeps the booking FAQs in Dr. Jeff’s December order', () => {
+    expect(faqsFor('booking').map((f) => f.question)).toEqual([
+      'Which appointment should I book?',
+      'I am not comfortable with a virtual visit, can I see Dr. Lee in person for my initial consultation?',
+      'What is your cancellation policy?',
+      'Do you offer direct billing for private insurance?',
+      'What forms of payments do you accept?',
+      'Why is a credit card kept on file?',
+    ])
+    expect(faqsFor('booking')[3].answer).toContain('We don’t offer direct billing right now.')
   })
 })

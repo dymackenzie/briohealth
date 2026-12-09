@@ -170,9 +170,8 @@
   letter-spacing: -0.02em;
 }
 
-/* Same as text-display now, line-height included (0.98, spec 3.6);
- * displayClass() still picks it for long headings, and 68px is already the
- * small end of the old scale. */
+/* A smaller text-display for headings displayClass() calls long. Only the
+ * homepage's two-sentence tagline is, today. */
 @utility text-display-long {
   font-family: var(--font-serif);
   font-weight: 500;
@@ -408,10 +407,21 @@
   & :is(strong, b) {
     font-weight: 600;
   }
+  /* 1px ink, like the site's other rules: a sand hairline vanishes into the grain. */
   & hr {
     border: 0;
-    border-top: 1px solid var(--color-grey);
+    border-top: 1px solid var(--color-ink);
     margin-block: 2em;
+  }
+  /* The writer's numbered steps (Avada dropcaps), set like the plan's teal numerals (text-numeral). */
+  & .dropcap {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--fs-numeral);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-teal);
   }
   & table {
     width: 100%;
@@ -451,8 +461,10 @@
       min-width: 0;
     }
   }
-  /* The writer's title heading, standing in for the page's. */
+  /* The writer's title heading, standing in for the page's: bold sans like
+   * text-post-title. The h1's serif only ships at 500, so 700 was a faked bold. */
   & .post-title {
+    font-family: var(--font-sans);
     font-weight: 700;
     font-size: var(--fs-post-title);
     line-height: 1.15;
