@@ -1,8 +1,7 @@
 /**
- * Over this many characters the h1 used to drop a size. Both display
- * utilities are now the same serif size and line-height (0.98), so the
- * choice changes nothing today; it is kept as the hook for a long-heading
- * size if the scale ever needs one again.
+ * Over this many characters the h1 drops a size (`text-display-long`).
+ * Today that's only the homepage's two-sentence tagline (2026-12-03), which
+ * at full size ran to four lines over the hero photo.
  */
 export const LONG_HEADING = 28
 
