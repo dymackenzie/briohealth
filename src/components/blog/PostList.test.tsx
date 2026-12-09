@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 
 import type { WPPost } from '@/lib/wp/types'
-import { PostList } from './PostList'
+import { MorePosts, PostList } from './PostList'
 
 function post(id: number, date: string): WPPost {
   const text = { rendered: `<p>Post ${id}</p>` }
@@ -46,5 +46,22 @@ describe('PostList', () => {
     const html = renderToStaticMarkup(<PostList posts={posts} />)
     expect(html.match(/<li class="rule-b" style="--r:1">/g)).toHaveLength(2)
     expect(html).toContain('<li class="rule-b" style="--r:2">')
+  })
+})
+
+describe('MorePosts', () => {
+  const media = { id: 9, source_url: 'https://yourbriohealth.com/wp-content/uploads/a.jpg', alt_text: 'A', mime_type: 'image/jpeg', media_details: { width: 1000, height: 2000 } }
+  const pictured: WPPost = { ...post(4, '2026-11-12T09:00:00'), _embedded: { 'wp:featuredmedia': [media] } }
+
+  it('links each post, with a picture only where it has one, a portrait cut to 4/5', () => {
+    const html = renderToStaticMarkup(<MorePosts posts={[pictured, post(5, '2026-11-07T09:00:00')]} />)
+    expect(html.match(/href="\/blog\/post-[45]"/g)).toHaveLength(2)
+    expect(html.match(/<img /g)).toHaveLength(1)
+    expect(html).toContain('aspect-ratio:0.8')
+    expect(html).toContain('<h2 id="more-posts" class="sr-only">More posts</h2>')
+  })
+
+  it('renders nothing without posts', () => {
+    expect(renderToStaticMarkup(<MorePosts posts={[]} />)).toBe('')
   })
 })
