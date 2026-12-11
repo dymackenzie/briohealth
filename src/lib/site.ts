@@ -5,6 +5,8 @@
  * shape mirrors that endpoint field for field.
  */
 
+import { features } from './features'
+
 export type Day =
   | 'Monday'
   | 'Tuesday'
@@ -124,6 +126,7 @@ export const nav: NavItem[] = [
     ],
   },
   { label: 'Blog', href: '/blog' },
+  ...(features.pickleball ? [{ label: 'Pickleball', href: '/pickleball' }] : []),
 ]
 
 /**
