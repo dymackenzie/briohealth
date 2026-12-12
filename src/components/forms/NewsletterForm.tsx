@@ -55,7 +55,7 @@ export function NewsletterForm() {
         return
       }
 
-      setMessage(typeof body?.message === 'string' && body.message ? body.message : "You're on the list. Thanks.")
+      setMessage(typeof body?.message === 'string' && body.message ? body.message : 'Almost done. Check your email to confirm.')
       setState('sent')
     } catch {
       setMessage(UNREACHABLE)
