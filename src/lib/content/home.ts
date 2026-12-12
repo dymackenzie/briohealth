@@ -40,6 +40,8 @@ export interface HomeContent {
     badge: { src: string; alt: string; width: number; height: number }
     badgeHeading: string
     badgeThanks: string
+    /** Optional. Makes the badge and its two lines one link. */
+    badgeLink?: string
   }
   plan: {
     heading: string
@@ -113,6 +115,7 @@ export const home: HomeContent = {
     },
     badgeHeading: 'Brio Health was voted in Richmond News’ “Best of Richmond 2026” in the category of Best Naturopath!',
     badgeThanks: 'Thank you, Richmond!',
+    badgeLink: '/blog/a-list-best-of-richmond-finalist',
   },
 
   plan: {

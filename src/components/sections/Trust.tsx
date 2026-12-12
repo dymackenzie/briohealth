@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import Link from 'next/link'
 
 import { Button } from '@/components/ui/Button'
 import { Reveal } from '@/components/ui/Reveal'
@@ -10,9 +11,36 @@ import { BOOKING_PATH } from '@/lib/site'
  * Wireframe section 5, empathy and competency: the serif heading and the
  * italic line, then two stats side by side in columns 1-7 (the line in
  * the serif and its sentence; the reviews sentence links to Google) beside
- * the Best of Richmond badge with its caption, and the booking link.
+ * the Best of Richmond badge with its caption (one link, to the award's
+ * blog post), and the booking link.
  */
 export function Trust({ content, cta }: { content: HomeContent['trust']; cta: string }) {
+  const box = 'flex items-center gap-5 lg:col-span-5 lg:col-start-8'
+  const badge = (
+    <>
+      {/* The badge is multiplied into the paper, for a white-backed JPG. The
+       * blend sits on the Reveal: while it fades it is its own stacking
+       * context, and a blend inside it would only see that empty group,
+       * so the white would show until the fade ended. */}
+      <Reveal delay={200} className="w-40 shrink-0 mix-blend-multiply">
+        <Image
+          src={content.badge.src}
+          alt={content.badge.alt}
+          width={content.badge.width}
+          height={content.badge.height}
+          sizes="160px"
+          className="h-auto w-full rounded-brand"
+        />
+      </Reveal>
+      <Reveal delay={200}>
+        <p className={content.badgeLink ? 'font-medium underline decoration-1 underline-offset-4 group-hover:decoration-2' : 'font-medium'}>
+          {content.badgeHeading}
+        </p>
+        <p className="mt-1 text-ink-soft">{content.badgeThanks}</p>
+      </Reveal>
+    </>
+  )
+
   return (
     <section aria-labelledby="trust-heading" className="container-x section-y">
       <Reveal variant="parts">
@@ -38,26 +66,13 @@ export function Trust({ content, cta }: { content: HomeContent['trust']; cta: st
           ))}
         </ul>
 
-        <div className="flex items-center gap-5 lg:col-span-5 lg:col-start-8">
-          {/* The badge is multiplied into the paper, for a white-backed JPG. The
-           * blend sits on the Reveal: while it fades it is its own stacking
-           * context, and a blend inside it would only see that empty group,
-           * so the white would show until the fade ended. */}
-          <Reveal delay={200} className="w-40 shrink-0 mix-blend-multiply">
-            <Image
-              src={content.badge.src}
-              alt={content.badge.alt}
-              width={content.badge.width}
-              height={content.badge.height}
-              sizes="160px"
-              className="h-auto w-full rounded-brand"
-            />
-          </Reveal>
-          <Reveal delay={200}>
-            <p className="font-medium">{content.badgeHeading}</p>
-            <p className="mt-1 text-ink-soft">{content.badgeThanks}</p>
-          </Reveal>
-        </div>
+        {content.badgeLink ? (
+          <Link href={content.badgeLink} className={`group ${box}`}>
+            {badge}
+          </Link>
+        ) : (
+          <div className={box}>{badge}</div>
+        )}
       </div>
 
       <Reveal delay={240} className="mt-10">
