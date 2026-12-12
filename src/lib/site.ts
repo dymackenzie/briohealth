@@ -122,11 +122,11 @@ export const nav: NavItem[] = [
       { label: 'Naturopathic Medicine', href: '/services/naturopathic' },
       { label: 'Acupuncture', href: '/services/acupuncture' },
       { label: 'I.V. Therapy', href: '/services/iv-therapy' },
+      ...(features.pickleball ? [{ label: 'Pickleball', href: '/pickleball' }] : []),
       { label: 'About Dr. Lee', href: '/about' },
     ],
   },
   { label: 'Blog', href: '/blog' },
-  ...(features.pickleball ? [{ label: 'Pickleball', href: '/pickleball' }] : []),
 ]
 
 /**

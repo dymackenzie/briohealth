@@ -76,7 +76,7 @@ describe('booking', () => {
 })
 
 describe('nav', () => {
-  it('is New Patient, Services with four children, Blog', () => {
+  it('is New Patient, Services with five children, Blog', () => {
     expect(nav.map((i) => i.label)).toEqual(['New Patient', 'Services', 'Blog'])
     expect(nav[0].href).toBe('/new-patient')
     expect(nav[1].href).toBe('/services')
@@ -84,6 +84,7 @@ describe('nav', () => {
       ['Naturopathic Medicine', '/services/naturopathic'],
       ['Acupuncture', '/services/acupuncture'],
       ['I.V. Therapy', '/services/iv-therapy'],
+      ['Pickleball', '/pickleball'],
       ['About Dr. Lee', '/about'],
     ])
     expect(nav[2].href).toBe('/blog')
