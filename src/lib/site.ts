@@ -122,11 +122,11 @@ export const nav: NavItem[] = [
       { label: 'Naturopathic Medicine', href: '/services/naturopathic' },
       { label: 'Acupuncture', href: '/services/acupuncture' },
       { label: 'I.V. Therapy', href: '/services/iv-therapy' },
+      ...(features.pickleball ? [{ label: 'Pickleball', href: '/pickleball' }] : []),
       { label: 'About Dr. Lee', href: '/about' },
     ],
   },
   { label: 'Blog', href: '/blog' },
-  ...(features.pickleball ? [{ label: 'Pickleball', href: '/pickleball' }] : []),
 ]
 
 /**
@@ -201,6 +201,7 @@ export function mapSearchUrl(settings: SiteSettings): string {
 /** The second wireframe's note beside the map: patients look for the other sign. */
 export const addressNote = 'Inside Richmond Laser & Wellness'
 
-// shortcut: a Maps search for the clinic, not its own review link; swap in the place's g.page review URL when the clinic sends it
-/** The homepage's "reviews and awards" line and the footer's Testimonials link. */
-export const reviewsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.name}, ${site.address.street}, ${site.address.locality}`)}`
+// shortcut: `!9m1!1b1` picks the Reviews tab, copied from Maps rather than a documented API; if Google drops it the link still opens the listing
+/** The homepage's "reviews and awards" line and the footer's Testimonials link: the clinic's own Maps listing (a search by name also listed four laser clinics). */
+export const reviewsUrl =
+  'https://www.google.com/maps/place/Brio+Health+Clinic+-+Dr.+Jeffrey+Lee,+ND,+R.Ac./@49.1849264,-123.1290638,17z/data=!4m8!3m7!1s0x5485e1cdeddd278d:0xb4a3a49b3581e436!8m2!3d49.1849264!4d-123.1290638!9m1!1b1!16s%2Fg%2F11gfj5kf3g'

@@ -188,6 +188,23 @@
             "placeholder": "",
             "prepend": "",
             "append": ""
+        },
+        {
+            "key": "field_home_trust_badge_link",
+            "label": "Award link",
+            "name": "home_trust_badge_link",
+            "aria-label": "",
+            "type": "url",
+            "instructions": "Optional. Makes the badge and its two lines a link, e.g. to the blog post about the award.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": ""
         }
     ],
     "location": [

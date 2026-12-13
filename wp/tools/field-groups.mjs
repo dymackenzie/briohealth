@@ -197,6 +197,7 @@ const homeGroups = [
     f.image(h('trust'), 'badge', 'Award badge', `The Best of Richmond badge. ${PHOTO_NOTE}`),
     f.text(h('trust'), 'badge_heading', 'Award line', 'e.g. "Brio Health was voted in Richmond News\' Best of Richmond 2026 in the category of Best Naturopath!" Under 160 characters.', { maxlength: 160 }),
     f.text(h('trust'), 'badge_thanks', 'Second line', 'e.g. "Thank you, Richmond!" Under 60 characters.', { maxlength: 60 }),
+    f.url(h('trust'), 'badge_link', 'Award link', 'Optional. Makes the badge and its two lines a link, e.g. to the blog post about the award.'),
   ].map(homeNames('trust')), front, { order: 4 }),
   group('brio_home_plan', 'Home: how it works', [
     f.text(h('plan'), 'heading', 'Heading', 'e.g. "3 Simple Steps to Transform Your Health". Under 50 characters.', { maxlength: 50 }),
