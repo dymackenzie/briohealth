@@ -192,6 +192,18 @@ function rewriteHost(url: string): string {
   return url.replace(WP_UPLOADS, `https://${WP_HOST}/wp-content/`)
 }
 
+/**
+ * Cloning the WordPress install points the links between posts at the
+ * clone, where a reader would land on the old site. Those pages are here
+ * now, so only a link to a file keeps the CMS address.
+ */
+function sitePath(href: string): string {
+  if (!URL.canParse(href)) return href
+  const { host, pathname, search, hash } = new URL(href)
+  if (host !== WP_HOST || pathname.startsWith('/wp-content/')) return href
+  return pathname + search + hash
+}
+
 /** The players the clinic's posts embed. Every other iframe goes. */
 const EMBED_HOSTS = new Set([
   'www.youtube.com',
@@ -281,7 +293,7 @@ function cleanAttributes() {
       delete props.hSpace
 
       if (typeof props.src === 'string') props.src = rewriteHost(props.src)
-      if (typeof props.href === 'string') props.href = rewriteHost(props.href)
+      if (typeof props.href === 'string') props.href = sitePath(rewriteHost(props.href))
       if (typeof props.poster === 'string') props.poster = rewriteHost(props.poster)
     })
   }

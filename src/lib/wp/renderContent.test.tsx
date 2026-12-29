@@ -1,5 +1,5 @@
 import { renderToStaticMarkup } from 'react-dom/server'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { decodeTitle, paragraphsOf, plainExcerpt, postSummary, renderContent, renderPost, showsImage } from './renderContent'
 
 function render(html: string) {
@@ -176,6 +176,41 @@ describe('renderContent', () => {
   it('leaves another site that mentions our uploads in its query alone', () => {
     const out = render('<p><a href="http://other.example/?u=//yourbriohealth.com/wp-content/a.jpg">x</a></p>')
     expect(out).toContain('href="http://other.example/?u=//yourbriohealth.com/wp-content/a.jpg"')
+  })
+
+  describe('links between posts, which a WordPress clone points at itself', () => {
+    afterEach(() => {
+      vi.unstubAllEnvs()
+      vi.resetModules()
+    })
+
+    async function hrefOf(href: string) {
+      vi.stubEnv('WP_API_URL', 'https://cms.yourbriohealth.com/wp-json')
+      vi.resetModules()
+      const fresh = await import('./renderContent')
+      const out = renderToStaticMarkup(<>{fresh.renderContent(`<p><a href="${href}">x</a></p>`)}</>)
+      return out.match(/href="([^"]*)"/)?.[1]
+    }
+
+    it.each([
+      ['https://cms.yourbriohealth.com/other-post/', '/other-post/'],
+      ['http://cms.yourbriohealth.com/other-post/?a=1#part', '/other-post/?a=1#part'],
+      ['https://cms.yourbriohealth.com', '/'],
+    ])('brings the page %s back to this site', async (from, to) => {
+      expect(await hrefOf(from)).toBe(to)
+    })
+
+    it.each([
+      'https://cms.yourbriohealth.com/wp-content/uploads/poster.pdf',
+      'https://cms.yourbriohealth.com.example.com/other-post/',
+      'https://example.com/other-post/',
+      'mailto:info@yourbriohealth.com',
+      '/services',
+      '#part',
+      'http://[broken',
+    ])('leaves %s as written', async (href) => {
+      expect(await hrefOf(href)).toBe(href)
+    })
   })
 
   it('protocol-checks the video poster', () => {
