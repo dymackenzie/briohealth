@@ -134,19 +134,19 @@ export function postCategories(post: WPPost) {
 }
 
 /**
- * The clinicians, by WordPress user slug, as a byline reads. Every other
- * account (admin, support, Brio Living, Brio Integrative Health Centre,
- * Brio Health Clinic) is the clinic, not a person to credit.
+ * The clinicians, by WordPress user id, as a byline reads: the headless
+ * theme hides the user slug. Every other account (admin, support, Brio
+ * Living, Brio Integrative Health Centre, Brio Health Clinic) is the
+ * clinic, not a person to credit.
  */
-const CLINICIANS: Record<string, string> = {
-  drjeff: 'Dr. Jeffrey Lee',
-  'dr-carin': 'Dr. Carin Matsushita',
-  drneetu: 'Dr. Neetu Dhiman',
+const CLINICIANS: Record<number, string> = {
+  6: 'Dr. Neetu Dhiman',
+  7: 'Dr. Jeffrey Lee',
+  25: 'Dr. Carin Matsushita',
 }
 
 export function authorName(post: WPPost) {
-  const slug = post._embedded?.author?.[0]?.slug
-  return (slug && CLINICIANS[slug]) || 'Brio Health'
+  return CLINICIANS[post.author] ?? 'Brio Health'
 }
 
 /* Site settings */

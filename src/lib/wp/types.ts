@@ -19,12 +19,6 @@ export interface WPMedia {
   }
 }
 
-export interface WPAuthor {
-  id: number
-  name: string
-  slug: string
-}
-
 export interface WPTerm {
   id: number
   name: string
@@ -35,7 +29,6 @@ export interface WPTerm {
 }
 
 export interface WPEmbedded {
-  author?: WPAuthor[]
   'wp:featuredmedia'?: WPMedia[]
   /** One inner array per taxonomy; needs .flat() to read. */
   'wp:term'?: WPTerm[][]
