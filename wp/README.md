@@ -83,7 +83,9 @@ not undo it.
    The home page picks its groups up from Settings, Reading (front page).
 
 8. **Fill in Site settings**: phone, address, hours, the Saturday note, the
-   Jane link, the CTA label ("Book Appointment"), socials.
+   Jane link, the CTA label ("Book Appointment"), socials. Then set
+   `siteSettings` to true in `src/lib/features.ts`: the site doesn't read
+   this page until then.
 
 9. **Add the three services** (slugs `naturopathic`, `acupuncture`,
    `iv-therapy`; the slug is the URL), the testimonials and the FAQs. The

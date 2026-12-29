@@ -1,4 +1,5 @@
 import { withFallback } from '@/lib/content/merge'
+import { features } from '@/lib/features'
 import { site, type Day, type HoursRow, type SiteSettings } from '@/lib/site'
 import { tags, wpFetchAll, wpFetchBySlug, wpFetchMany, wpFetchOne } from './client'
 import type { WPCategory, WPPage, WPPost, WPSettings } from './types'
@@ -228,6 +229,7 @@ export function mergeSettings(wp: WPSettings | null, fallback: SiteSettings): Si
 }
 
 export async function getSiteSettings(): Promise<SiteSettings> {
+  if (!features.siteSettings) return site
   const wp = await wpFetchOne<WPSettings>('brio/v1/settings', { tags: [tags.siteSettings] })
   return mergeSettings(wp, site)
 }

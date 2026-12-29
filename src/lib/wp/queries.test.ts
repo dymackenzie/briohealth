@@ -1,6 +1,7 @@
-import { describe, expect, it } from 'vitest'
-import { authorName, mergeSettings, parsePage } from './queries'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { authorName, getSiteSettings, mergeSettings, parsePage } from './queries'
 import type { WPPost, WPSettings } from './types'
+import { features } from '@/lib/features'
 import { site } from '@/lib/site'
 
 describe('parsePage', () => {
@@ -117,5 +118,32 @@ describe('authorName', () => {
       expect(authorName(by(slug, name))).toBe('Brio Health')
     }
     expect(authorName({} as WPPost)).toBe('Brio Health')
+  })
+})
+
+describe('getSiteSettings', () => {
+  const fetchMock = vi.fn()
+  const { siteSettings } = features
+
+  beforeEach(() => {
+    vi.stubGlobal('fetch', fetchMock)
+  })
+
+  afterEach(() => {
+    vi.unstubAllGlobals()
+    fetchMock.mockReset()
+    features.siteSettings = siteSettings
+  })
+
+  it('answers from the code, without asking WordPress, while the settings page is off', async () => {
+    features.siteSettings = false
+    await expect(getSiteSettings()).resolves.toEqual(site)
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  it('reads the settings page when it is on', async () => {
+    features.siteSettings = true
+    fetchMock.mockResolvedValue(new Response(JSON.stringify({ phone: '(604) 000-0000' })))
+    expect((await getSiteSettings()).phone).toBe('(604) 000-0000')
   })
 })

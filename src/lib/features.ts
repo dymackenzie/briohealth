@@ -20,6 +20,12 @@ export const features = {
   pickleball: true,
   /** The homepage hero: the wireframe's full-width photo, or false for the herb garden (2026-11-07). */
   heroPhoto: true,
+  /**
+   * The Site settings page in WordPress (2026-12-28). Off until the Brio
+   * Headless theme is on the CMS: without it the endpoint is a 404, which
+   * Next doesn't cache, so every blog visit waited two seconds for one.
+   */
+  siteSettings: false,
   /** Flowers on selected text: on under `yarn dev`, off in production builds until it's signed off (2026-11-07). */
   selectionFlowers: process.env.NODE_ENV === 'development',
 }
