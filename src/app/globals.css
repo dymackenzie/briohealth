@@ -315,6 +315,8 @@
   font-size: var(--fs-post);
   line-height: 1.6;
   max-width: 68ch;
+  /* A pasted link is one long word: break it, or it scrolls a phone sideways. */
+  overflow-wrap: break-word;
   /* Old posts sit inside <div class="brio_archived_post">, and the
    * normaliser leaves bare divs around some images and recipe blocks, so
    * the flow spacing carries on inside them. The wrapper takes the gap;

@@ -1,6 +1,7 @@
-import { describe, expect, it } from 'vitest'
-import { authorName, mergeSettings, parsePage } from './queries'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { authorName, getSiteSettings, mergeSettings, parsePage } from './queries'
 import type { WPPost, WPSettings } from './types'
+import { features } from '@/lib/features'
 import { site } from '@/lib/site'
 
 describe('parsePage', () => {
@@ -104,18 +105,45 @@ describe('mergeSettings', () => {
 })
 
 describe('authorName', () => {
-  const by = (slug: string, name: string) => ({ _embedded: { author: [{ id: 1, slug, name }] } }) as unknown as WPPost
+  // The ids are the live install's, and a clone keeps them (checked 2026-12-28).
+  const by = (author: number) => ({ author }) as WPPost
 
-  it('credits the clinicians by name, without their letters', () => {
-    expect(authorName(by('drjeff', 'Dr. Jeffrey Lee, BSc ND RAc'))).toBe('Dr. Jeffrey Lee')
-    expect(authorName(by('dr-carin', 'Dr Carin Matsushita, BSc (Kin), ND, RAc'))).toBe('Dr. Carin Matsushita')
-    expect(authorName(by('drneetu', 'Dr. Neetu Dhiman, BSc ND'))).toBe('Dr. Neetu Dhiman')
+  it('credits the clinicians by name, whether or not WordPress shows the user slug', () => {
+    expect(authorName(by(7))).toBe('Dr. Jeffrey Lee')
+    expect(authorName(by(25))).toBe('Dr. Carin Matsushita')
+    expect(authorName(by(6))).toBe('Dr. Neetu Dhiman')
   })
 
   it('reads every house account, and a post with no author, as the clinic', () => {
-    for (const [slug, name] of [['drjeff_u6rsc3fr', 'admin'], ['support', 'support'], ['brio-integrative', 'Brio Living'], ['brioblogging', 'Brio Integrative Health Centre']]) {
-      expect(authorName(by(slug, name))).toBe('Brio Health')
-    }
+    // admin, Brio Living twice, Brio Integrative Health Centre, support
+    for (const id of [1, 3, 4, 5, 36]) expect(authorName(by(id))).toBe('Brio Health')
     expect(authorName({} as WPPost)).toBe('Brio Health')
+  })
+})
+
+describe('getSiteSettings', () => {
+  const fetchMock = vi.fn()
+  const { siteSettings } = features
+
+  beforeEach(() => {
+    vi.stubGlobal('fetch', fetchMock)
+  })
+
+  afterEach(() => {
+    vi.unstubAllGlobals()
+    fetchMock.mockReset()
+    features.siteSettings = siteSettings
+  })
+
+  it('answers from the code, without asking WordPress, while the settings page is off', async () => {
+    features.siteSettings = false
+    await expect(getSiteSettings()).resolves.toEqual(site)
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  it('reads the settings page when it is on', async () => {
+    features.siteSettings = true
+    fetchMock.mockResolvedValue(new Response(JSON.stringify({ phone: '(604) 000-0000' })))
+    expect((await getSiteSettings()).phone).toBe('(604) 000-0000')
   })
 })

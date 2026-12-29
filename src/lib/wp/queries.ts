@@ -1,4 +1,5 @@
 import { withFallback } from '@/lib/content/merge'
+import { features } from '@/lib/features'
 import { site, type Day, type HoursRow, type SiteSettings } from '@/lib/site'
 import { tags, wpFetchAll, wpFetchBySlug, wpFetchMany, wpFetchOne } from './client'
 import type { WPCategory, WPPage, WPPost, WPSettings } from './types'
@@ -133,19 +134,19 @@ export function postCategories(post: WPPost) {
 }
 
 /**
- * The clinicians, by WordPress user slug, as a byline reads. Every other
- * account (admin, support, Brio Living, Brio Integrative Health Centre,
- * Brio Health Clinic) is the clinic, not a person to credit.
+ * The clinicians, by WordPress user id, as a byline reads: the headless
+ * theme hides the user slug. Every other account (admin, support, Brio
+ * Living, Brio Integrative Health Centre, Brio Health Clinic) is the
+ * clinic, not a person to credit.
  */
-const CLINICIANS: Record<string, string> = {
-  drjeff: 'Dr. Jeffrey Lee',
-  'dr-carin': 'Dr. Carin Matsushita',
-  drneetu: 'Dr. Neetu Dhiman',
+const CLINICIANS: Record<number, string> = {
+  6: 'Dr. Neetu Dhiman',
+  7: 'Dr. Jeffrey Lee',
+  25: 'Dr. Carin Matsushita',
 }
 
 export function authorName(post: WPPost) {
-  const slug = post._embedded?.author?.[0]?.slug
-  return (slug && CLINICIANS[slug]) || 'Brio Health'
+  return CLINICIANS[post.author] ?? 'Brio Health'
 }
 
 /* Site settings */
@@ -228,6 +229,7 @@ export function mergeSettings(wp: WPSettings | null, fallback: SiteSettings): Si
 }
 
 export async function getSiteSettings(): Promise<SiteSettings> {
+  if (!features.siteSettings) return site
   const wp = await wpFetchOne<WPSettings>('brio/v1/settings', { tags: [tags.siteSettings] })
   return mergeSettings(wp, site)
 }

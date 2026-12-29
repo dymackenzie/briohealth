@@ -1,6 +1,7 @@
 import { readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { describe, expect, it } from 'vitest'
+import { getRedirectUrl, unstable_getResponseFromNextConfig } from 'next/experimental/testing/server'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import nextConfig from '../../next.config'
 import { blogRedirectFor, TOP_LEVEL_ROUTES } from './redirects'
 
@@ -68,5 +69,70 @@ describe('booking redirects', () => {
     expect(redirects).toContainEqual({ source: '/book', destination: '/new-patient', permanent: true })
     expect(redirects).toContainEqual({ source: '/book-now', destination: '/new-patient', permanent: true })
     expect(redirects.find((r) => r.destination === '/book')).toBeUndefined()
+  })
+})
+
+/** What next.config answers for a path, through Next's own matcher. */
+function answer(path: string, config = nextConfig) {
+  return unstable_getResponseFromNextConfig({ url: `https://yourbriohealth.com${path}`, nextConfig: config })
+}
+
+describe('the old blog archives', () => {
+  it.each([
+    ['/category/recipes', '/blog/category/recipes'],
+    ['/category/recipes/page/2', '/blog/category/recipes'],
+    // The two categories that have no page here.
+    ['/category/brio-health-clinic', '/blog'],
+    ['/category/brio-health-clinic/page/2', '/blog'],
+    ['/category/uncategorized', '/blog'],
+    ['/tag/dr-jeffrey-lee', '/blog'],
+    ['/author/drjeff/page/2', '/blog'],
+    ['/blog/page/2', '/blog'],
+    ['/feed', '/blog/rss.xml'],
+    ['/comments/feed', '/blog/rss.xml'],
+  ])('sends %s to %s', async (from, to) => {
+    expect(getRedirectUrl(await answer(from))).toBe(`https://yourbriohealth.com${to}`)
+  })
+
+  it('leaves the new blog alone', async () => {
+    for (const path of ['/blog', '/blog/some-post', '/blog/category/recipes', '/blog/rss.xml']) {
+      expect(getRedirectUrl(await answer(path))).toBeNull()
+    }
+  })
+})
+
+describe('what stays on WordPress', () => {
+  afterEach(() => {
+    vi.unstubAllEnvs()
+    vi.resetModules()
+  })
+
+  async function configWith(api: string) {
+    vi.stubEnv('WP_API_URL', api)
+    vi.resetModules()
+    return (await import('../../next.config')).default
+  }
+
+  it('sends the login and old file links to the CMS, with a temporary redirect', async () => {
+    const config = await configWith('https://cms.yourbriohealth.com/wp-json')
+    const login = await answer('/wp-admin', config)
+    expect(getRedirectUrl(login)).toBe('https://cms.yourbriohealth.com/wp-admin')
+    expect(login.status).toBe(307)
+
+    const file = await answer('/wp-content/uploads/2016/03/poster.pdf', config)
+    expect(getRedirectUrl(file)).toBe('https://cms.yourbriohealth.com/wp-content/uploads/2016/03/poster.pdf')
+    expect(file.status).toBe(307)
+  })
+
+  it('never redirects to itself while the CMS is still on the main domain', async () => {
+    const config = await configWith('https://yourbriohealth.com/wp-json')
+    for (const path of ['/wp-admin', '/wp-content/uploads/2016/03/poster.pdf']) {
+      expect(getRedirectUrl(await answer(path, config))).toBeNull()
+    }
+  })
+
+  it('lets next/image load from wherever the CMS is', async () => {
+    const config = await configWith('https://staging.yourbriohealth.com/wp-json')
+    expect(config.images?.remotePatterns).toContainEqual({ protocol: 'https', hostname: 'staging.yourbriohealth.com' })
   })
 })
