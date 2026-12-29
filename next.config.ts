@@ -1,5 +1,7 @@
 import type { NextConfig } from 'next'
 
+import { WP_HOST } from './src/lib/wp/client'
+
 /**
  * Pages that moved. Blog posts are not here: there are 418 of them and
  * src/proxy.ts handles those.
@@ -20,6 +22,15 @@ const legacyRedirects = [
   ['/brio-health-store', '/'],
   // She has left and the page already 404s, so send it to About.
   ['/about-brio-integrative-health-centre/about-dr-neetu-dhiman', '/about'],
+  // The old blog's archives. The two named categories are the ones the new
+  // blog hides (HIDDEN_CATEGORIES); tags and authors have no page here.
+  ['/category/:slug(brio-health-clinic|uncategorized)/:rest*', '/blog'],
+  ['/category/:slug/:rest*', '/blog/category/:slug'],
+  ['/tag/:rest*', '/blog'],
+  ['/author/:rest*', '/blog'],
+  ['/blog/page/:n', '/blog'],
+  ['/feed', '/blog/rss.xml'],
+  ['/comments/feed', '/blog/rss.xml'],
 ] as const
 
 /**
@@ -30,24 +41,29 @@ const legacyRedirects = [
  * /workshop, /about-kyra-sturrock, /learn-more-about-linda.
  */
 
+/**
+ * What stays on WordPress, for old bookmarks and links from other sites.
+ * None while WordPress is still on the main domain: once the domain moves
+ * that address is this site, and they would loop.
+ */
+const cmsPaths = WP_HOST === 'yourbriohealth.com' ? [] : ['/wp-admin/:path*', '/wp-content/uploads/:path*']
+
 const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
-      // Media stays on the WordPress host.
-      { protocol: 'https', hostname: 'cms.yourbriohealth.com' },
-      // Pre-cutover it is still on the apex.
-      { protocol: 'https', hostname: 'yourbriohealth.com' },
+      // Media stays on the WordPress host, wherever WP_API_URL says that is.
+      { protocol: 'https', hostname: WP_HOST },
       { protocol: 'https', hostname: 'img.youtube.com' },
     ],
   },
 
   // Next normalises /foo/ to /foo with its own 308 before these are consulted.
   async redirects() {
-    return legacyRedirects.map(([source, destination]) => ({
-      source,
-      destination,
-      permanent: true,
-    }))
+    return [
+      ...legacyRedirects.map(([source, destination]) => ({ source, destination, permanent: true })),
+      // Temporary, so a browser asks again if the CMS ever moves.
+      ...cmsPaths.map((path) => ({ source: path, destination: `https://${WP_HOST}${path}`, permanent: false })),
+    ]
   },
 }
 
