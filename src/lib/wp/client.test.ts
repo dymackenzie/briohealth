@@ -83,6 +83,13 @@ describe('wp client', () => {
     expect(fetchMock).toHaveBeenCalledTimes(2)
   })
 
+  it('walks every page at the size the caller asks for', async () => {
+    fetchMock.mockImplementation(async () => jsonResponse([{ id: 1 }], { headers: { 'x-wp-totalpages': '2' } }))
+    await wpFetchAll('wp/v2/posts', { query: { per_page: 25 } })
+    const sizes = fetchMock.mock.calls.map(([url]) => new URL(url as string).searchParams.get('per_page'))
+    expect(sizes).toEqual(['25', '25'])
+  })
+
   it('stops after the first page when the totalpages header is missing', async () => {
     fetchMock.mockResolvedValue(jsonResponse([{ id: 1 }]))
     await expect(wpFetchAll('wp/v2/posts')).resolves.toEqual([{ id: 1 }])

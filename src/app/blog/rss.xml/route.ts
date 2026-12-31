@@ -12,7 +12,7 @@ export async function GET() {
   // No _embed: the feed needs no images or terms. The body stays in, because
   // Avada posts have an empty excerpt and their summary comes from it.
   const { posts } = await getPosts({
-    perPage: 30,
+    perPage: 20,
     fields: 'id,slug,date_gmt,title,excerpt,content',
   })
 

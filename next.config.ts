@@ -49,6 +49,9 @@ const legacyRedirects = [
 const cmsPaths = WP_HOST === 'yourbriohealth.com' ? [] : ['/wp-admin/:path*', '/wp-content/uploads/:path*']
 
 const nextConfig: NextConfig = {
+  // The sitemap walks every post, 25 at a time, and that takes the clinic's host about a minute.
+  staticPageGenerationTimeout: 300,
+
   images: {
     remotePatterns: [
       // Media stays on the WordPress host, wherever WP_API_URL says that is.

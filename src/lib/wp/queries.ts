@@ -86,7 +86,8 @@ export function getPost(slug: string) {
 export async function getAllPostSlugs() {
   const posts = await wpFetchAll<Pick<WPPost, 'slug'>>('wp/v2/posts', {
     tags: [tags.posts],
-    query: { _fields: 'slug' },
+    // WordPress loads the whole post to answer with a slug, and the CMS runs out of memory at about 45.
+    query: { _fields: 'slug', per_page: 25 },
   })
   return posts.map((p) => p.slug)
 }
