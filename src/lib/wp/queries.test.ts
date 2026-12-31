@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { authorName, getSiteSettings, mergeSettings, parsePage } from './queries'
+import { authorName, getAllPostSlugs, getSiteSettings, mergeSettings, parsePage } from './queries'
 import type { WPPost, WPSettings } from './types'
 import { features } from '@/lib/features'
 import { site } from '@/lib/site'
@@ -145,5 +145,18 @@ describe('getSiteSettings', () => {
     features.siteSettings = true
     fetchMock.mockResolvedValue(new Response(JSON.stringify({ phone: '(604) 000-0000' })))
     expect((await getSiteSettings()).phone).toBe('(604) 000-0000')
+  })
+})
+
+describe('getAllPostSlugs', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  it('asks for a few posts at a time, which is all the CMS has the memory for', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify([{ slug: 'hello' }])))
+    vi.stubGlobal('fetch', fetchMock)
+    await expect(getAllPostSlugs()).resolves.toEqual(['hello'])
+    expect(Number(new URL(fetchMock.mock.calls[0][0]).searchParams.get('per_page'))).toBeLessThanOrEqual(25)
   })
 })

@@ -112,14 +112,14 @@ export async function wpFetchBySlug<T>(path: string, slug: string, options: WPFe
 export async function wpFetchAll<T>(path: string, options: WPFetchOptions = {}): Promise<T[]> {
   const first = await wpFetchMany<T>(path, {
     ...options,
-    query: { ...options.query, per_page: 100, page: 1 },
+    query: { per_page: 100, ...options.query, page: 1 },
   })
 
   const all = [...first.items]
   for (let page = 2; page <= first.totalPages; page++) {
     const next = await wpFetchMany<T>(path, {
       ...options,
-      query: { ...options.query, per_page: 100, page },
+      query: { per_page: 100, ...options.query, page },
     })
     if (!next.items.length) break
     all.push(...next.items)
